@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="utf-8">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KOTA Metal – CNC glodanje, tokarenje i lasersko rezanje</title>
+<meta name="description" content="KOTA Metal radi dijelove po crtežu na CNC obradnom centru, CNC tokarilici i fiber laseru. Ponuda za dva radna dana.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%23e11' stroke-width='3'/%3E%3Cpath d='M16 2v8M16 22v8M2 16h8M22 16h8' stroke='%23e11' stroke-width='3'/%3E%3C/svg%3E">
+<meta property="og:title" content="KOTA Metal – CNC glodanje, tokarenje i lasersko rezanje">
+<meta property="og:description" content="Dijelovi po vašem crtežu, izmjereni prije isporuke.">
+<meta property="og:image" content="img/hero.webp">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;-webkit-text-size-adjust:100%}
+html,body{overflow-x:clip}
+body{font-family:'Inter Tight',system-ui,sans-serif;font-size:16px;line-height:24px;letter-spacing:0;color:#fff;background:#000;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid #e30613;outline-offset:3px}
+.w{padding:0 40px;max-width:1600px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;font-size:16px;line-height:24px;letter-spacing:-.01em;text-decoration:none;border-radius:2px;transition:background .25s,color .25s,border-color .25s}
+.btn-w{background:#fff;color:#000}.btn-w:hover{background:#d9d9d9}
+.btn-o{border:1px solid rgba(255,255,255,.8);color:#fff}.btn-o:hover{background:#fff;color:#000}
+.lnk{font-size:16px;line-height:24px;letter-spacing:-.01em;text-decoration:none;color:#fff;min-height:48px;display:inline-flex;align-items:center}
+.lnk:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* nav */
+.nav{position:fixed;top:0;left:0;right:0;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 40px;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0));transition:background .4s}
+.nav.solid{background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.35) 70%,rgba(0,0,0,0))}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:18px;line-height:24px;font-weight:600;letter-spacing:.14em;min-height:44px}
+.nav ul{list-style:none;display:flex;gap:28px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.nav ul a{font-size:15px;line-height:20px;letter-spacing:-.01em;text-decoration:none;padding:12px 0;display:block}
+.nav ul a:hover{text-decoration:underline;text-underline-offset:4px}
+.nr{display:flex;align-items:center;gap:20px}
+.lang{display:flex;gap:8px;font-size:15px;line-height:20px}.lang a{text-decoration:none;opacity:.6;padding:12px 2px}.lang a[aria-current]{opacity:1}
+.nav .btn{min-height:44px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:center}
+.hero-img{position:absolute;inset:-6% 0 0;height:112%;width:100%;object-fit:cover;filter:grayscale(.85) brightness(.62) contrast(1.05)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0) 60%)}
+.hero .w{position:relative;z-index:1;width:100%;padding:0 40px}
+.h1{font-size:64px;line-height:68px;letter-spacing:-.01em;font-weight:400}
+.h1 .ln{display:block;overflow:hidden;padding-bottom:4px}.h1 .ln>span{display:block}
+.hero p{font-size:22px;line-height:32px;letter-spacing:-.01em;max-width:600px;margin-top:28px;color:rgba(255,255,255,.92)}
+.cta{display:flex;align-items:center;gap:24px;margin-top:28px;flex-wrap:wrap}
+.more{position:absolute;right:96px;bottom:32px;z-index:1;font-size:14px;line-height:20px;text-decoration:none;min-height:44px;display:flex;align-items:center}
+
+/* statement */
+.stm{background:#fff;color:#000;padding:240px 0 120px}
+.stm p{max-width:1130px;margin:0 auto;text-align:center;font-size:44px;line-height:52px;letter-spacing:-.01em;font-weight:400;text-wrap:pretty}
+.stm .r{color:#e30613}
+.stm .wd{opacity:.2}
+
+/* bento */
+.blk{padding:160px 0 16px}
+.bh{display:flex;justify-content:center;text-align:center}
+.bh>div{width:min(100%,1200px)}.bh .h2{text-wrap:balance}.bs{font-size:24px;line-height:36px;letter-spacing:-.01em;color:rgba(255,255,255,.88);margin-top:20px;text-wrap:balance}
+.h2{font-size:64px;line-height:72px;letter-spacing:-.03em;font-weight:500}
+.mch .h2{flex:none;white-space:nowrap}
+.bh .btn{margin-top:28px}
+.bento{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:64px}
+.card{position:relative;overflow:hidden;height:600px;border-radius:2px;background:#f2f2f3;color:#000}
+.card.full{grid-column:1/-1}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card .tx{position:relative;z-index:1;padding:28px 28px 0;max-width:400px}
+.h3{font-size:40px;line-height:48px;letter-spacing:-.01em;font-weight:400}
+.card .tx p{margin-top:16px;color:#555;font-size:15px;line-height:20px}
+.card.ph{color:#fff;background:#111}
+.card.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.62),rgba(0,0,0,0) 55%)}
+.card.ph .tx{z-index:2}.card.ph .tx p{color:rgba(255,255,255,.82)}
+.metal{background:repeating-radial-gradient(circle at 120% 110%,#f4f4f5 0 2px,#dcdddf 3px 4px,#eeeff0 5px 7px),#e7e8ea}
+.metal::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.55),rgba(255,255,255,0) 40%,rgba(255,255,255,.35) 70%,rgba(255,255,255,0))}
+.mt{position:absolute;left:28px;right:28px;bottom:28px;z-index:1;display:flex;flex-wrap:wrap;gap:8px}
+.mt span{background:rgba(255,255,255,.75);font-size:14px;line-height:20px;padding:6px 12px;border-radius:2px}
+
+/* pinned machines */
+.pin{position:relative;height:100svh;min-height:640px;display:grid;grid-template-columns:1fr 1fr;background:#0b0b0b;overflow:hidden;margin-top:0}
+.pin-l{position:relative;padding:112px 40px 48px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 80% at 30% 70%,#2a1d17 0,#111 55%,#0b0b0b 100%)}
+.eyb{font-size:14px;line-height:20px;color:rgba(255,255,255,.55);margin-bottom:12px}
+.pl{list-style:none}
+.pl button{all:unset;cursor:pointer;display:block;font-size:52px;line-height:60px;letter-spacing:-.01em;color:rgba(255,255,255,.35);transition:color .4s;text-decoration-thickness:2px;text-underline-offset:6px}
+.pl button:hover{color:rgba(255,255,255,.7)}
+.pl button[aria-current="true"]{color:#fff;text-decoration-line:underline}
+.pl button:focus-visible{outline:2px solid #e30613;outline-offset:4px}
+.pd{position:relative;min-height:160px;max-width:460px}
+.pd>div{position:absolute;left:0;bottom:0;opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.pd>div.on{opacity:1;transform:none}
+.pd h3{font-size:20px;line-height:28px;letter-spacing:-.01em;font-weight:500}
+.pd p{margin-top:12px;font-size:16px;line-height:24px;color:rgba(255,255,255,.72)}
+.pin-r{position:relative;overflow:hidden}
+.pin-r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.2s}
+.pin-r img.on{opacity:1;transform:none}
+.cnt{position:absolute;left:16px;bottom:16px;z-index:1;font-size:14px;line-height:20px;font-weight:500}
+.pm{display:none}
+
+.mcs{padding:160px 0 0;background:#000}
+.mch{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;margin-bottom:64px}
+.mch p{max-width:520px;font-size:24px;line-height:36px;letter-spacing:-.01em;color:rgba(255,255,255,.88);text-wrap:balance}
+.mc{position:sticky;top:0;height:100vh;min-height:640px;overflow:hidden;isolation:isolate;background:#000;display:flex;align-items:center}
+.mcimg{position:absolute;inset:0;overflow:hidden}
+.mcimg img{position:absolute;left:0;top:-8%;width:100%;height:116%;object-fit:cover}
+.mc::before{content:"";position:absolute;inset:0;z-index:3;background:rgba(0,0,0,var(--dim,0));pointer-events:none}
+.mc::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.45) 62%,rgba(0,0,0,0) 85%)}
+.mci{position:relative;z-index:2;width:100%;padding-left:40px}
+.mct{max-width:880px}.mct p{max-width:720px}
+.mct h3{font-size:68px;line-height:72px;letter-spacing:-.015em;font-weight:400;text-wrap:balance}
+.mct p{margin-top:24px;font-size:24px;line-height:36px;letter-spacing:-.01em;color:rgba(255,255,255,.9)}
+/* about */
+.ab{padding:160px 0}
+.ab .w{display:grid;grid-template-columns:repeat(12,1fr);column-gap:20px;align-items:center;padding-left:40px;padding-right:40px}
+.ab-img{grid-column:1/6;overflow:hidden;border-radius:2px;aspect-ratio:4/5}
+.ab-img img{width:100%;height:118%;object-fit:cover;margin-top:-9%}
+.ab-t{grid-column:7/13}
+.ab-t .btn{margin-top:40px}
+
+.pa{padding:0 0 200px}.pa .t{text-align:center;max-width:880px;margin:0 auto}.pa .bs{color:rgba(255,255,255,.88)}.pa .mq{margin-top:64px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}.pa .mqt{display:flex;width:max-content;list-style:none;animation:mq 36s linear infinite}.pa .mq:hover .mqt{animation-play-state:paused}.pa .mqt li{flex:none;width:240px;height:144px;margin-right:16px;display:flex;align-items:center;justify-content:center;background:#0d0d0d;border-radius:2px;transition:background .3s}.pa .mqt img{filter:brightness(0) invert(1);opacity:1;transition:opacity .3s,filter .3s}.pa .mqt li:hover{background:#fff}.pa .mqt li:hover img{filter:none;opacity:1}@keyframes mq{to{transform:translateX(calc(-100% / 3))}}@media (prefers-reduced-motion:reduce){.pa .mqt{animation:none}}
+.pe{padding:0 0 160px}
+.pe .pt2{text-align:left;max-width:none;margin:0}
+.pe .pt2 .bs{color:rgba(255,255,255,.88)}
+.elist{margin-top:72px;display:grid;gap:16px}
+.erow{display:grid;grid-template-columns:1fr 1fr;background:#0d0d0d;border-radius:2px;overflow:hidden;min-height:440px}
+.erow.rev .eimg{order:2}
+.eimg{position:relative;overflow:hidden;background:#111}
+.eimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.85);transition:filter .6s,transform .9s}
+.erow:hover .eimg img{filter:none;transform:scale(1.04)}
+.ebody{padding:48px;display:flex;flex-direction:column;justify-content:center}
+.ehead{display:flex;justify-content:space-between;align-items:center}
+.elg{filter:brightness(0) invert(1);opacity:.9;width:auto}
+.elb{font-size:16px;line-height:24px;letter-spacing:.02em;color:rgba(255,255,255,.62)}
+.enum{margin-top:40px;font-size:120px;line-height:120px;letter-spacing:-.04em;font-weight:400}
+.enum i{font-style:normal}
+.enum span{font-size:24px;line-height:32px;letter-spacing:0;margin-left:12px;color:rgba(255,255,255,.65)}
+.ebody h3{margin-top:24px;font-size:28px;line-height:36px;letter-spacing:-.015em;font-weight:400}
+.ebody p{margin-top:8px;font-size:20px;line-height:30px;color:rgba(255,255,255,.7);max-width:440px}
+.est{margin-top:32px;display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:40px}
+.ebtn{margin-top:32px;align-self:flex-start;min-height:44px;padding:0 20px;font-size:15px;line-height:24px;background:transparent;cursor:pointer;font-family:inherit}
+.ebtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.emore{overflow:hidden}.emore[hidden]{display:none}
+.ebody .emore p{margin-top:24px;max-width:480px}
+.est div{display:flex;flex-direction:column}.est dt{font-size:15px;line-height:20px;color:rgba(255,255,255,.5)}.est dd{font-size:18px;line-height:24px}
+/* services */
+.sv{padding:0 0 160px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
+.svb{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:48px}
+.sc{position:relative;overflow:hidden;height:560px;border-radius:2px;background:#111}
+.sc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.05) brightness(.8);transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.sc:hover img{transform:scale(1.05)}
+.sc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,0) 40%,rgba(0,0,0,.75))}
+.sc h3{position:absolute;z-index:1;left:24px;top:24px;font-size:40px;line-height:48px;letter-spacing:-.015em;font-weight:400}
+.sc p{position:absolute;z-index:1;left:24px;right:24px;bottom:24px;font-size:20px;line-height:30px;color:rgba(255,255,255,.9);max-width:400px}
+
+/* final cta */
+.fc{padding:0 0 160px}
+.fcb{background:#141414;border-radius:4px;padding:16px;display:grid;grid-template-columns:1fr 2fr;gap:52px;align-items:center}
+.fci{background:#fff;border-radius:2px;overflow:hidden;aspect-ratio:1/1}
+.fci img{width:100%;height:100%;object-fit:cover}
+.fct p{margin-top:16px;color:rgba(255,255,255,.85)}
+.fct .btn{margin-top:28px}
+.cc{position:relative;padding:220px 0;overflow:hidden;text-align:center}
+.cc::before{content:"";position:absolute;inset:24px 24px;background:url("img/crtez-puni.svg") no-repeat center/contain;opacity:.08;pointer-events:none}
+.cc::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 42% 38% at 50% 50%,rgba(0,0,0,.78),rgba(0,0,0,0));pointer-events:none}
+.cc .w{position:relative;z-index:1}
+.cc .eyb{font-size:20px;line-height:28px;letter-spacing:.02em;color:rgba(255,255,255,.7)}
+.cc h2{font-size:min(17vw,240px);line-height:1;letter-spacing:-.05em;font-weight:600;margin-top:24px;white-space:nowrap;display:flex;justify-content:center;align-items:center}.cc h2 .ni{width:.62em;height:.62em;flex:none;margin-left:.08em}.cc h2 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cc p{margin:24px auto 0;max-width:880px;font-size:24px;line-height:36px;letter-spacing:-.01em;color:rgba(255,255,255,.88);text-wrap:balance}
+.cbt{display:flex;justify-content:center;flex-wrap:wrap;gap:16px;margin-top:40px}
+.cbt .btn{min-height:64px;padding:0 36px;font-size:18px}
+
+/* footer */
+footer{padding:0 0 0;overflow:hidden}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:24px;padding-bottom:80px}
+.ft p{margin-top:20px;max-width:300px;font-size:17px;line-height:26px}
+.ft h4{font-size:16px;line-height:24px;font-weight:400;color:rgba(255,255,255,.5);margin-bottom:12px}
+.ft ul{list-style:none}.ft li a{display:inline-block;font-size:17px;line-height:28px;padding:6px 0;text-decoration:none}.ft li a:hover{text-decoration:underline;text-underline-offset:4px}
+.ft .note{color:rgba(255,255,255,.5);font-size:13px;line-height:20px}
+.big{font-size:38vw;line-height:.78;font-weight:600;letter-spacing:-.05em;text-align:center;white-space:nowrap;margin:0 -2vw;padding-top:4vw;user-select:none}
+.big span{display:inline-block}
+.fab{position:fixed;right:24px;bottom:24px;z-index:40;width:48px;height:48px;background:#fff;color:#000;display:flex;align-items:center;justify-content:center;border-radius:2px}
+
+@media (max-width:1199px){
+  .nav ul{display:none}
+  .hero .w,.ab .w{padding-left:40px;padding-right:40px}.mci{padding-left:40px}.mct h3{font-size:56px;line-height:60px}
+  .stm p{font-size:36px;line-height:44px}
+}
+@media (max-width:1199px){.h2{font-size:64px;line-height:72px}.mch{flex-direction:column;align-items:flex-start;gap:16px}}
+@media (max-width:899px){.pa{padding-bottom:120px}.pa .mq{margin-top:40px}.pa .mqt li{width:160px;height:112px;margin-right:12px}.pa .mqt img{zoom:.68}.pe{padding-bottom:96px}.elist{margin-top:40px;gap:12px}.erow{grid-template-columns:1fr;min-height:0}.erow.rev .eimg{order:0}.eimg{height:220px}.ebody{padding:24px 20px 28px}.enum{margin-top:24px;font-size:72px;line-height:72px}.ebody h3{font-size:24px;line-height:32px}.est{grid-template-columns:1fr 1fr;gap:12px 24px}.elg{zoom:.85}
+  .w,.nav{padding-left:20px;padding-right:20px}
+  .h1{font-size:44px;line-height:48px}
+  .hero .w{padding:0 20px}
+  .h1 .ln{display:inline;overflow:visible;padding:0}.h1 .ln>span{display:inline}
+  .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.65))}
+  .more{right:84px}
+  .stm{padding:120px 0}.stm p{font-size:28px;line-height:36px}
+  .blk{padding:96px 0 12px}.bs{font-size:18px;line-height:28px}
+  .h2{font-size:44px;line-height:48px;letter-spacing:-.03em}.mch .h2{white-space:normal}.h3{font-size:32px;line-height:40px}
+  .bento,.sg{grid-template-columns:1fr;gap:12px;margin-top:40px}.svb{flex-direction:column;margin-top:32px}.svb .btn{width:100%}
+  .card{height:440px}.card .tx{padding:20px 20px 0}.mt{left:20px;right:20px;bottom:20px}
+  .pin{display:none}
+  .hero p{font-size:18px;line-height:28px;max-width:none;margin-top:20px}
+  .pm{display:block;padding-top:96px}
+  .pm article{margin-top:40px}
+  .pm .pi{aspect-ratio:4/3;overflow:hidden;border-radius:2px}.pm .pi img{width:100%;height:100%;object-fit:cover}
+  .pm h3{font-size:32px;line-height:40px;font-weight:400;margin-top:20px}
+  .pm h4{font-size:16px;line-height:24px;font-weight:500;margin-top:8px}
+  .pm p{margin-top:8px;color:rgba(255,255,255,.65)}
+  .ab{padding:96px 0}.ab .w{grid-template-columns:1fr;gap:40px;padding:0 20px}.ab-t{grid-column:1}.ab-img{grid-column:1}
+  .sv,.fc{padding-bottom:96px}.sc h3{font-size:32px;line-height:40px;left:20px;top:20px}.sc p{font-size:16px;line-height:24px;left:20px;right:20px;bottom:20px}.mcs{padding-top:96px}.mch{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:40px}.mc{position:relative;height:640px;min-height:0;align-items:flex-end}.mc::after{background:linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.7) 50%,rgba(0,0,0,.1) 85%)}.mci{padding-left:20px;padding-bottom:40px}.mct h3{font-size:40px;line-height:44px}.mct p{margin-top:16px;font-size:18px;line-height:28px}.sc{height:420px}
+  .fcb{grid-template-columns:1fr;gap:28px;padding:12px 12px 28px}.fct{padding:0 8px}
+  .ft{grid-template-columns:1fr 1fr;row-gap:40px}.ft>div:first-child{grid-column:1/-1}
+  .nr .lang{display:none}
+  .cc{padding:112px 0}.cc::before{inset:0;background-size:auto 78%;opacity:.07}.cc::after{background:radial-gradient(ellipse 80% 46% at 50% 50%,rgba(0,0,0,.8),rgba(0,0,0,0))}
+  .cc .w{padding:0 20px}.cc h2{font-size:13vw;line-height:1;margin-top:16px}.cc p{font-size:18px;line-height:28px}
+  .cbt{flex-direction:column;gap:12px}.cbt .btn{width:100%;min-height:56px;padding:0 20px;font-size:17px}
+}
+@media (max-width:479px){.h1{font-size:40px;line-height:44px}.nav .btn{padding:0 14px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.stm .wd{opacity:1}}
+
+/* materijali */
+.mx{position:relative;overflow:hidden;margin-top:-2px}
+.mxw{background:#fff;color:#000}
+.mxw .ha{position:relative;font-size:min(12.78vw,184px);height:1.163em}
+.mxw .hx{position:absolute;left:0;right:0;top:.413em;height:1.304em;text-align:center;--ct:.75em}
+.mxw .hx h2,.mxw .hx b{position:absolute;left:0;right:0;top:0;margin:0;font-weight:600;font-size:1em;line-height:1.304em;letter-spacing:-.05em;white-space:nowrap}
+.mxw .hx h2{color:#000;clip-path:inset(0 0 .554em 0)}
+.mxw .hx b{color:#fff;clip-path:inset(var(--ct) 0 0 0)}
+.mxw .hb{background:#000;padding:min(9.31vw,134px) 40px 0}
+.mxw .hs{text-align:center;font-size:24px;line-height:36px;letter-spacing:-.01em;color:rgba(255,255,255,.88);max-width:960px;margin:0 auto;text-wrap:balance}
+.mxk{background:#000;padding:56px 0 48px}
+.mxt{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.mxt button{all:unset;cursor:pointer;box-sizing:border-box;min-height:80px;padding:12px 16px;display:flex;flex-direction:column;justify-content:center;gap:4px;border:1px solid rgba(255,255,255,.35);border-radius:2px;color:#fff;transition:background .25s,color .25s,border-color .25s}
+.mxt .tn{font-size:22px;line-height:28px;letter-spacing:.01em;white-space:nowrap}
+.mxt .to{font-size:15px;line-height:20px;letter-spacing:.04em;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.6);transition:color .25s}
+.mxt button:hover{border-color:#fff}
+.mxt button[aria-current="true"]{background:#fff;color:#000;border-color:#fff}.mxt button[aria-current="true"] .to{color:rgba(0,0,0,.65)}
+.mxt button:focus-visible{outline:2px solid #e30613;outline-offset:3px}
+.mxb{position:relative;min-height:680px;padding:48px 0;overflow:hidden;display:flex;align-items:center;background:#000}
+.mxb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.mxb::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.85) 35%,rgba(0,0,0,.45) 62%,rgba(0,0,0,0) 85%)}
+.mxb .w{position:relative;z-index:1;width:100%}
+.mxx{max-width:760px}
+.mxx .lb{font-size:16px;line-height:24px;color:rgba(255,255,255,.7)}
+.mxx h3{font-size:56px;line-height:64px;letter-spacing:-.015em;font-weight:400;margin-top:12px}
+.mxx p{margin-top:20px;font-size:24px;line-height:36px;letter-spacing:-.01em;color:rgba(255,255,255,.88);max-width:760px}
+.mxx p.u{margin-top:16px;font-size:20px;line-height:30px;color:rgba(255,255,255,.7)}
+.mxx dl{display:grid;grid-template-columns:repeat(3,auto);gap:4px 40px;margin-top:32px;font-size:18px;line-height:26px;justify-content:start}
+.mxx dt{color:rgba(255,255,255,.55);grid-row:1}.mxx dd{margin:0;grid-row:2}
+.mxx .btn{margin-top:36px}
+@media (max-width:899px){.mxw .ha{font-size:min(22.5vw,96px);height:calc(56px + 1.592em)}.mxw .hx{top:56px;height:2em;--ct:1.592em}.mxw .hx h2,.mxw .hx b{line-height:1em}.mxw .hx h2 span,.mxw .hx b span{display:block}.mxw .hx h2{clip-path:inset(0 0 .408em 0)}.mxw .hb{padding:calc(6.26vw + 40px) 16px 0}.mxw .hs{font-size:18px;line-height:28px}.mxk .w{padding:0 16px}.mxt{grid-template-columns:repeat(2,1fr)}.mxt .tn{font-size:20px;line-height:24px;white-space:normal}.mxt button{min-height:72px}.mxb{min-height:0;padding:40px 0}.mxb::after{background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.92))}.mxb .w{padding:0 20px}.mxx h3{font-size:40px;line-height:48px}.mxx p{font-size:18px;line-height:28px}.mxx dl{grid-template-columns:1fr;gap:0}.mxx dt{grid-row:auto;margin-top:16px}.mxx dd{grid-row:auto}}
+@media (max-width:899px){.bs,.cc p,.mch p{font-size:18px;line-height:28px;letter-spacing:0}.mxx p{font-size:18px;line-height:28px;letter-spacing:0}.mct p{font-size:18px;line-height:28px;letter-spacing:0}.mxx dl{grid-template-columns:1fr;gap:2px 0}.mxx dt,.mxx dd{grid-row:auto}.mxx dt{margin-top:14px}.mxx dt:nth-of-type(1){order:1}.mxx dd:nth-of-type(1){order:2}.mxx dt:nth-of-type(2){order:3}.mxx dd:nth-of-type(2){order:4}.mxx dt:nth-of-type(3){order:5}.mxx dd:nth-of-type(3){order:6}}
+
+/* usklađeno sa canvasom */
+.hero p{color:rgba(255,255,255,.88)}.hero-img{width:84%;inset:-6% 0 0 auto}.hero::after{background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.94) 22%,rgba(0,0,0,.7) 42%,rgba(0,0,0,.3) 65%,rgba(0,0,0,0) 90%)}.mxk{padding:56px 0 0}.mxb{margin-top:48px}
+@media (max-width:899px){.hero{height:700px;min-height:0}.hero-img{width:100%;inset:-6% 0 0 0}.stm{padding:120px 0 64px}.mxt button{padding:12px 16px}.mxk .w{padding:0 20px}.mxw .hb{padding-left:20px;padding-right:20px}.mxx h3{font-size:40px;line-height:48px}.mxx p{font-size:18px;line-height:28px}}
+.mcs{padding-top:0}.mch{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px;margin-bottom:0;padding-top:200px;padding-bottom:56px;background:#fff;color:#000;box-shadow:0 0 0 100vmax #fff;clip-path:inset(0 -100vmax)}.mch .h2{white-space:normal;color:#000}.mch p{color:rgba(0,0,0,.72);max-width:760px}
+@media (max-width:899px){.mch{padding-top:120px;padding-bottom:32px;gap:8px}}
+.mxx dt{font-size:16px}
+@media (max-width:899px){.mxx p.u,.ebody p,.sc p{font-size:18px;line-height:28px}.mxx dl{font-size:17px;line-height:24px}.mxx dt{font-size:15px}.est dd{font-size:17px}}
+
+/* polish: ujednačavanje, telefon */
+.h2,.ab-t .h2,.pa .t h2,.sv .h2{text-wrap:balance}
+@media (max-width:1199px){.ab .w{align-items:start}.ab-t .h2{font-size:48px;line-height:56px}}
+@media (max-width:899px){
+.mxw .ha{font-size:min(17vw,80px)}
+.stm{padding:96px 0 64px}
+.eimg{height:200px}
+.ebody{padding:20px 20px 24px}
+.ehead .elg{zoom:.8}
+.enum{margin-top:16px;font-size:56px;line-height:56px}.enum span{font-size:18px;line-height:24px;margin-left:8px}
+.ebody h3{font-size:24px;line-height:32px;margin-top:12px}
+.ebody p{margin-top:8px}
+.est{margin-top:20px;grid-template-columns:1fr 1fr;gap:12px 20px}.est div:first-child{grid-column:1/-1}
+.ebtn{margin-top:20px;width:100%;justify-content:center}
+.elist{gap:12px}
+.sc{height:320px}.sg{gap:12px}
+.pa .t h2,.sv .h2{font-size:44px;line-height:48px}
+.ft{row-gap:32px;padding-bottom:56px}.ft>div:nth-child(4){grid-column:1/-1}.ft>div:nth-child(4) ul{display:flex;gap:24px;flex-wrap:wrap}.ft>div:nth-child(4) .note{margin-top:16px}
+.ab{padding:96px 0}.ab-t .h2{font-size:36px;line-height:44px}
+}
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top" aria-label="KOTA Metal, na početak">
+    <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="#e30613" stroke-width="2.4"/><path d="M14 1v8M14 19v8M1 14h8M19 14h8" stroke="#e30613" stroke-width="2.4"/><circle cx="14" cy="14" r="2.6" fill="#e30613"/></svg>
+    KOTA
+  </a>
+  <nav aria-label="Glavni meni"><ul>
+    <li><a href="#usluge">Usluge</a></li>
+    <li><a href="#onama">O nama</a></li>
+    <li><a href="#upit">Kontakt</a></li>
+  </ul></nav>
+  <div class="nr">
+    <div class="lang"><a href="#" aria-current="true">Bs</a><a href="#" lang="en">En</a></div>
+    <a class="btn btn-w" href="#upit">Pošalji crtež</a>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="top" aria-labelledby="h1">
+  <img class="hero-img" src="img/hero.webp" alt="Glodalo obrađuje aluminijski komad uz rashladnu tečnost" fetchpriority="high">
+  <div class="w">
+    <h1 id="h1" class="h1"><span class="ln"><span>Dijelovi po vašem crtežu,</span></span> <span class="ln"><span>izmjereni prije isporuke</span></span></h1>
+    <p class="hfade">Glodamo, tokarimo i režemo lim, od jednog komada do serije. Cijenu i rok dobijete za dva radna dana.</p>
+    <div class="cta hfade"><a class="btn btn-w" href="#upit">Pošalji crtež</a><a class="lnk" href="#usluge">Pogledaj šta radimo</a></div>
+  </div>
+</section>
+
+<section class="stm" id="o" aria-label="Ukratko o radionici">
+  <div class="w"><p id="stm">KOTA Metal radi na <span class="r">CNC obradnom centru, CNC tokarilici i fiber laseru.</span> Glodamo, tokarimo i režemo dijelove od čelika, inoksa, aluminija i mesinga za firme koje prave mašine, hidrauliku i opremu za prehrambenu industriju. Prvi komad svake serije se izmjeri prije nego krene ostatak.</p></div>
+</section>
+
+<section class="mx" id="materijali" aria-labelledby="mxH">
+  <div class="mxw">
+    <div class="ha"><div class="hx"><h2 id="mxH"><span>Od čega</span> <span>radimo</span></h2><b aria-hidden="true"><span>Od čega</span> <span>radimo</span></b></div></div>
+    <div class="hb"><p class="hs">Izaberite materijal i vidite za šta se najviše koristi.</p></div>
+  </div>
+  <div class="mxk"><div class="w"><div class="mxt" id="mxt" role="group" aria-label="Izaberi materijal"></div></div></div>
+  <div class="mxb"><img decoding="async" id="mxi" src="img/cahure.webp" alt="">
+    <div class="w"><div class="mxx" aria-live="polite">
+      <span class="lb" id="mxl"></span><h3 id="mxn"></h3><p id="mxp"></p><p class="u" id="mxu"></p>
+      <dl><dt>Za šta</dt><dt>Osobina</dt><dt>Obrada</dt><dd id="mz"></dd><dd id="ms"></dd><dd id="mo"></dd></dl>
+      <a class="btn btn-w" href="#upit">Trebam dio od ovoga</a>
+    </div></div>
+  </div>
+</section>
+
+<section class="mcs" id="usluge" aria-labelledby="mH">
+  <div class="w mch"><h2 id="mH" class="h2">Mašine na kojima radimo</h2><p>Obradni centar, tokarilica i laser, sve u jednoj hali. Dio se gloda, tokari i reže kod nas, pa ne putuje od firme do firme i rok se ne produžava.</p></div>
+  <div class="mcl">
+    <article class="mc"><div class="mcimg"><img loading="lazy" decoding="async" src="img/mc-glodanje.webp" alt="Glodalo reže džep u aluminijskom bloku, oko njega strugotina"></div><div class="w mci"><div class="mct"><h3>Vertikalni obradni centar</h3><p>Na njima nastaju kućišta, ploče, ventilski blokovi i svi dijelovi sa džepovima, provrtima i navojima. Četvrta osa okreće komad, pa se više strana obradi u jednom stezanju i mjere između njih ostaju tačne. Mašina sama mijenja alate iz magacina, a rashladna tečnost hladi alat i odnosi strugotinu.</p></div></div></article>
+    <article class="mc"><div class="mcimg"><img loading="lazy" decoding="async" src="img/m-tokar.webp" alt="Tokarilica obrađuje komad u steznoj glavi uz rashladnu tečnost"></div><div class="w mci"><div class="mct"><h3>CNC tokarilica</h3><p>Šipka ulazi kroz glavno vreteno, a mašina je tokari do gotovog dijela. Pogonjeni alati u revolverskoj glavi buše i glodaju sa strane, pa osovina ili čahura izlazi sa provrtima i navojima bez prebacivanja na drugu mašinu. Uz dodavač šipki mašina radi seriju i kad nikog nema pored nje.</p></div></div></article>
+    <article class="mc"><div class="mcimg"><img loading="lazy" decoding="async" src="img/mc-laser.webp" alt="Portalni laser za lim u hali, pored njega izrezan ukrasni panel"></div><div class="w mci"><div class="mct"><h3>Fiber laser za lim</h3><p>Laser reže lim po DXF crtežu, bez alata i bez kalupa, pa se isplati i za jedan komad. Ivica ostaje čista i ravna, a sitni provrti i utori izlaze tačni kao na crtežu. Izrezani dijelovi po potrebi idu dalje na glodanje ili savijanje.</p></div></div></article>
+  </div>
+</section>
+
+<section class="ab" id="onama" aria-labelledby="aH">
+  <div class="w">
+    <div class="ab-img"><img loading="lazy" decoding="async" class="py" src="img/mjerenje.webp" alt="Radnik pomičnim mjerilom provjerava tokareni dio pored tehničkog crteža"></div>
+    <div class="ab-t"><h2 id="aH" class="h2">Radimo od 2012. i nijedan dio ne izlazi iz radionice bez mjernog lista.</h2><a class="btn btn-o" href="#upit">Više o nama</a></div>
+  </div>
+</section>
+
+<section class="pa" aria-labelledby="pH">
+  <div class="w">
+    <div class="t"><h2 id="pH" class="h2">S kim sarađujemo</h2><p class="bs">Proizvođači mašina i opreme šalju crteže, a mi vraćamo izmjerene dijelove.</p></div>
+  </div>
+  <div class="mq" role="img" aria-label="Logotipi firmi sa kojima radimo: Siemens, Bosch, Festo, Mann+Hummel, ZF"><ul class="mqt"><li><img decoding="async" src="img/logo-siemens.png" alt="Siemens" style="height:28px;width:auto"></li><li><img decoding="async" src="img/logo-bosch.png" alt="Bosch" style="height:32px;width:auto"></li><li><img decoding="async" src="img/logo-festo.png" alt="Festo" style="height:28px;width:auto"></li><li><img decoding="async" src="img/logo-mannhummel.png" alt="Mann+Hummel" style="height:44px;width:auto"></li><li><img decoding="async" src="img/logo-zf.png" alt="ZF" style="height:48px;width:auto"></li><li aria-hidden="true"><img decoding="async" src="img/logo-siemens.png" alt="" style="height:28px;width:auto"></li><li aria-hidden="true"><img decoding="async" src="img/logo-bosch.png" alt="" style="height:32px;width:auto"></li><li aria-hidden="true"><img decoding="async" src="img/logo-festo.png" alt="" style="height:28px;width:auto"></li><li aria-hidden="true"><img decoding="async" src="img/logo-mannhummel.png" alt="" style="height:44px;width:auto"></li><li aria-hidden="true"><img decoding="async" src="img/logo-zf.png" alt="" style="height:48px;width:auto"></li><li aria-hidden="true"><img decoding="async" src="img/logo-siemens.png" alt="" style="height:28px;width:auto"></li><li aria-hidden="true"><img decoding="async" src="img/logo-bosch.png" alt="" style="height:32px;width:auto"></li><li aria-hidden="true"><img decoding="async" src="img/logo-festo.png" alt="" style="height:28px;width:auto"></li><li aria-hidden="true"><img decoding="async" src="img/logo-mannhummel.png" alt="" style="height:44px;width:auto"></li><li aria-hidden="true"><img decoding="async" src="img/logo-zf.png" alt="" style="height:48px;width:auto"></li></ul></div>
+</section>
+
+<section class="pe" id="poslovi" aria-labelledby="peH"><div class="w"><div class="pt2"><h2 id="peH" class="h2">Poslovi koje smo isporučili</h2><p class="bs">Pet poslova za firme sa trake iznad.</p></div><div class="elist"><article class="erow"><div class="eimg"><img loading="lazy" decoding="async" src="img/kuciste.webp" alt="Glodana aluminijska kućišta"></div><div class="ebody"><div class="ehead"><img loading="lazy" decoding="async" class="elg" src="img/logo-siemens.png" alt="Siemens" style="height:24px"><span class="elb">01 / 05</span></div><div class="enum"><i class="ecnt" data-n="1200">1.200</i><span>kom</span></div><h3>Kućišta za razvodne ormare</h3><p>Glodana aluminijska kućišta. Prvi komad izmjeren prije svake od četiri isporuke.</p><dl class="est"><div><dt>Materijal</dt><dd>Aluminij EN AW-6082</dd></div><div><dt>Tolerancija</dt><dd>±0,05 mm</dd></div><div><dt>Rok</dt><dd>6 sedmica, 4 isporuke</dd></div></dl><div class="emore" id="em0" hidden><p>Naručilac je poslao crteže razvodnih ormara u aluminiju. Svako kućište prvo glodamo grubo, pa nakon odmaranja materijala završno, da se mjere ne pomjere. Prvi komad svake isporuke mjerimo na koordinatnoj mašini i mjerni list šaljemo prije paleta.</p></div><button class="btn btn-o ebtn" type="button" aria-expanded="false" aria-controls="em0">Pročitaj više</button></div></article><article class="erow rev"><div class="eimg"><img loading="lazy" decoding="async" src="img/cahure.webp" alt="Niz tokarenih čeličnih čahura"></div><div class="ebody"><div class="ehead"><img loading="lazy" decoding="async" class="elg" src="img/logo-bosch.png" alt="Bosch" style="height:27px"><span class="elb">02 / 05</span></div><div class="enum"><i class="ecnt" data-n="8000">8.000</i><span>kom</span></div><h3>Čahure za hidrauliku</h3><p>Tokarene čahure. Svaka pedeseta izmjerena, mjerni list ide uz svaku paletu.</p><dl class="est"><div><dt>Materijal</dt><dd>Čelik C45</dd></div><div><dt>Tolerancija</dt><dd>±0,02 mm</dd></div><div><dt>Rok</dt><dd>3 sedmice</dd></div></dl><div class="emore" id="em1" hidden><p>Čahure smo tokarili iz šipke u jednoj postavci, pa je koncentričnost ista na svakom komadu. Svaku pedesetu mjerimo mikrometrom i bilježimo u mjerni list. Palete idu označene brojem serije, da se svaki komad može pratiti do mašine.</p></div><button class="btn btn-o ebtn" type="button" aria-expanded="false" aria-controls="em1">Pročitaj više</button></div></article><article class="erow"><div class="eimg"><img loading="lazy" decoding="async" src="img/ventil.webp" alt="Glodani aluminijski blok sa provrtima i navojima"></div><div class="ebody"><div class="ehead"><img loading="lazy" decoding="async" class="elg" src="img/logo-festo.png" alt="Festo" style="height:24px"><span class="elb">03 / 05</span></div><div class="enum"><i class="ecnt" data-n="500">500</i><span>kom</span></div><h3>Blokovi za pneumatske ventile</h3><p>Glodani blokovi sa navojima G1/4. Serija isporučena u dvije ture.</p><dl class="est"><div><dt>Materijal</dt><dd>Aluminij EN AW-6082</dd></div><div><dt>Tolerancija</dt><dd>±0,03 mm</dd></div><div><dt>Rok</dt><dd>2 sedmice, 2 isporuke</dd></div></dl><div class="emore" id="em2" hidden><p>Blokovi imaju više navoja G1/4 sa svih strana. Kontrolu navoja radimo graničnim mjerilom na svakom bloku, a ne na uzorku. Prvih 250 komada otišlo je u prvoj turi, ostatak deset dana kasnije.</p></div><button class="btn btn-o ebtn" type="button" aria-expanded="false" aria-controls="em2">Pročitaj više</button></div></article><article class="erow rev"><div class="eimg"><img loading="lazy" decoding="async" src="img/s235-profili.webp" alt="Složeni savijeni profili od čeličnog lima"></div><div class="ebody"><div class="ehead"><img loading="lazy" decoding="async" class="elg" src="img/logo-mannhummel.png" alt="Mann+Hummel" style="height:37px"><span class="elb">04 / 05</span></div><div class="enum"><i class="ecnt" data-n="2400">2.400</i><span>kom</span></div><h3>Nosači filtera od lima</h3><p>Lasersko rezanje i savijanje. Uglovi provjereni šablonom na svakoj paleti.</p><dl class="est"><div><dt>Materijal</dt><dd>Čelik S235</dd></div><div><dt>Tolerancija</dt><dd>±0,1 mm</dd></div><div><dt>Rok</dt><dd>12 dana</dd></div></dl><div class="emore" id="em3" hidden><p>Lim režemo laserom, pa savijamo na presi sa šablonom za ugao. Šablon se priloži uz svaku paletu, pa i naručilac može sam provjeriti prijem. Dvanaest dana računa i rezanje, savijanje i pakovanje.</p></div><button class="btn btn-o ebtn" type="button" aria-expanded="false" aria-controls="em3">Pročitaj više</button></div></article><article class="erow"><div class="eimg"><img loading="lazy" decoding="async" src="img/osovina-navoj.webp" alt="Tokarena osovina sa navojem"></div><div class="ebody"><div class="ehead"><img loading="lazy" decoding="async" class="elg" src="img/logo-zf.png" alt="ZF" style="height:41px"><span class="elb">05 / 05</span></div><div class="enum"><i class="ecnt" data-n="300">300</i><span>kom</span></div><h3>Osovine sa navojem</h3><p>Tokarene osovine sa navojem. Devet dana od crteža do isporuke.</p><dl class="est"><div><dt>Materijal</dt><dd>Kaljivi čelik</dd></div><div><dt>Tolerancija</dt><dd>±0,01 mm</dd></div><div><dt>Rok</dt><dd>9 dana</dd></div></dl><div class="emore" id="em4" hidden><p>Osovine tokarimo iz kaljivog čelika, a navoj narezujemo na CNC tokarilici. Tolerancija od ±0,01 mm znači da se mjeri na temperaturi mjerne sobe, ne na mašini. Od crteža do isporuke prošlo je devet dana.</p></div><button class="btn btn-o ebtn" type="button" aria-expanded="false" aria-controls="em4">Pročitaj više</button></div></article></div></div></section>
+
+<section class="sv" aria-labelledby="sH">
+  <div class="w">
+    <div class="bh"><div><h2 id="sH" class="h2">Šta dobijete uz svaki posao</h2><p class="bs">Od crteža do isporuke: ponuda, mjerni list i dostava.</p></div></div>
+    <div class="sg">
+      <article class="sc"><img loading="lazy" decoding="async" src="img/s-ponuda2.webp" alt="Ruka sa mjernim čeljustima preko tehničkih crteža"><h3>Ponuda za 2 dana</h3><p>Pošaljete crtež, a cijenu i rok dobijete mailom. Ako nešto nije jasno, prvo zovemo.</p></article>
+      <article class="sc"><img loading="lazy" decoding="async" src="img/s-mjerni.webp" alt="Ruke mikrometrom mjere promjer mesingane prirubnice"><h3>Mjerni list</h3><p>Uz isporuku ide list sa izmjerenim kotama prvog komada.</p></article>
+      <article class="sc"><img loading="lazy" decoding="async" src="img/s-dostava.webp" alt="Kartonska kutija puna tokarenih metalnih čahura"><h3>Dostava</h3><p>Preuzmete u radionici ili šaljemo kurirom, zapakovano da se ne ogrebe.</p></article>
+    </div>
+    <div class="svb"><a class="btn btn-w" href="#upit">Pošalji crtež</a><a class="btn btn-o" href="tel:+38761000000">Pozovi +387 61 000 000</a></div>
+  </div>
+</section>
+
+<section class="cc" id="upit" aria-labelledby="ccH">
+  <div class="w">
+    <p class="eyb">Ponuda za dva radna dana</p>
+    <h2 id="ccH">Imate crtež<span class="sr">?</span><svg class="ni" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="#e30613" stroke-width="2.4"/><path d="M14 1v8M14 19v8M1 14h8M19 14h8" stroke="#e30613" stroke-width="2.4"/><circle cx="14" cy="14" r="2.6" fill="#e30613"/></svg></h2>
+    <p>Pošaljite ga sa materijalom i brojem komada. Cijenu i rok dobijete mailom, a ako nešto nije jasno, prvo zovemo.</p>
+    <div class="cbt"><a class="btn btn-w" href="#kontakt">Pošalji crtež</a><a class="btn btn-o" href="tel:+38761000000">Pozovi +387 61 000 000</a></div>
+  </div>
+</section>
+</main>
+
+<footer id="kontakt">
+  <div class="w ft">
+    <div>
+      <a class="logo" href="#top" aria-label="KOTA Metal, na početak"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="#e30613" stroke-width="2.4"/><path d="M14 1v8M14 19v8M1 14h8M19 14h8" stroke="#e30613" stroke-width="2.4"/><circle cx="14" cy="14" r="2.6" fill="#e30613"/></svg>KOTA</a>
+      <p>CNC glodanje, tokarenje i lasersko rezanje po crtežu, od jednog komada do serije.</p>
+    </div>
+    <div><h4>Stranice</h4><ul><li><a href="#usluge">Usluge</a></li><li><a href="#upit">Kontakt</a></li><li><a href="#onama">O nama</a></li></ul></div>
+    <div><h4>Kontakt</h4><ul><li><a href="tel:+38761000000">+387 61 000 000</a></li><li><a href="#">upit@kota-metal.ba</a></li><li><a href="#">Industrijska zona bb</a></li></ul></div>
+    <div><h4>Mreže</h4><ul><li><a href="#">Facebook</a></li><li><a href="#">Instagram</a></li><li><a href="#">LinkedIn</a></li></ul><p class="note">Primjer: kontakt podaci su izmišljeni.</p></div>
+  </div>
+  <div class="big" aria-hidden="true"><span>K</span><span>O</span><span>T</span><span>A</span></div>
+</footer>
+
+<a class="fab" href="#" aria-label="Pišite nam na Viber ili WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6 6.5l1-1.6-2-1-1 .8c-1-.5-1.9-1.4-2.4-2.4l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+// split statement words
+(function(){const p=$('#stm');const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))f.append(t);else{const s=document.createElement('span');s.className='wd';s.textContent=t;f.append(s)}});c.replaceWith(f)}else walk(c)})};walk(p)})();
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40),{passive:true});
+
+// materijali
+const MAT=[{"g": "Čelik", "n": "Čelik veće čvrstoće", "o": "S355J2", "k": "S355J2", "d": "7,85", "z": "Opterećene konstrukcije, navojne čahure", "s": "Čvršći od S235, i dalje se vari", "ob": "Tokarenje, glodanje, laser", "i": "img/cahure.webp", "a": "Tokarene čelične čahure sa navojem", "p": "Konstrukcijski čelik sa granicom tečenja od najmanje 355 MPa. Oznaka J2 znači da je udarna žilavost provjerena do -20 °C, pa ne puca na hladnoći. Čvršći je od S235, a i dalje se dobro vari.", "t": "Čelik", "u": "Najviše se koristi za nosive okvire mašina, dizalice, ušice, ploče i navojne čahure koje drže veći teret."}, {"g": "Čelik", "n": "Čelik za strojne dijelove", "o": "C45", "k": "C45", "d": "7,85", "z": "Osovine, klinovi, zupčanici", "s": "Može se kaliti", "ob": "Tokarenje, glodanje", "i": "img/c45-dijelovi.webp", "a": "Gotovi tokareni i glodani strojni dijelovi", "p": "Ugljični čelik sa oko 0,45% ugljika. Poslije obrade se može poboljšati ili površinski kaliti, pa je površina tvrda i otporna na habanje, a jezgro ostaje žilavo. Slabije se vari od S235.", "t": "Strojni čelik", "u": "Najviše se koristi za osovine, vratila, klinove, zupčanike i osovinice koji se okreću i troše."}, {"g": "Inox", "n": "Nehrđajući čelik", "o": "1.4301 (AISI 304)", "k": "AISI 304", "d": "7,90", "z": "Prehrambena industrija, prirubnice", "s": "Otporan na koroziju", "ob": "Glodanje, tokarenje, laser", "i": "img/prirubnice.webp", "a": "Glodane prirubnice na tehničkom crtežu", "p": "Nehrđajući čelik sa oko 18% kroma i 8% nikla. Ne hrđa u vlazi, lako se čisti i nije magnetičan. Dobro se vari, ali se tokari sporije od običnog čelika jer očvršćava pod nožem.", "t": "Inox", "u": "Najviše se koristi za opremu u pogonima hrane i pića, kuhinje, rezervoare, prirubnice i sanitarne dijelove."}, {"g": "Aluminij", "n": "Aluminij", "o": "EN AW-6082", "k": "EN AW-6082", "d": "2,70", "z": "Kućišta, nosači, ploče za naprave", "s": "Lagan, brzo se obrađuje", "ob": "Glodanje, tokarenje, laser", "i": "img/kuciste.webp", "a": "Glodano aluminijsko kućište", "p": "Aluminij sa magnezijem i silicijem, otprilike tri puta lakši od čelika. Brzo se gloda, pa je gotov dio jeftiniji. Dobro se vari i može se eloksirati u boji.", "t": "Aluminij", "u": "Najviše se koristi za kućišta, nosače, ploče za naprave i dijelove koji moraju biti laki."}, {"g": "Aluminij", "n": "Aluminij visoke čvrstoće", "o": "EN AW-7075", "k": "EN AW-7075", "d": "2,81", "z": "Naprave, kalupi, brzi dijelovi mašina", "s": "Čvrst kao čelik, ne vari se", "ob": "Glodanje", "i": "img/ventil.webp", "a": "Glodani aluminijski ventilski blok", "p": "Aluminij sa cinkom, čvrstoćom blizu čelika, a jedna trećina težine. Teže se vari i skuplji je od 6082. Zato ga biramo samo kad dio mora biti i lagan i jak.", "t": "Tvrdi aluminij", "u": "Najviše se koristi za naprave, kalupe, dijelove avio opreme i brze dijelove mašina."}, {"g": "Mesing", "n": "Mesing", "o": "CuZn39Pb3", "k": "CuZn39Pb3", "d": "8,47", "z": "Fitinzi, čahure, sitni tokareni dijelovi", "s": "Najlakše se tokari", "ob": "Tokarenje, glodanje", "i": "img/mesing.webp", "a": "Tokareni mesingani fitinzi", "p": "Mesing sa malo olova, zbog kojeg se strugotina lomi sama. Zato se tokari najbrže i najčišće od svih metala koje radimo, a površina ostaje glatka i sjajna.", "t": "Mesing", "u": "Najviše se koristi za fitinge, ventile, čahure i sitne tokarene dijelove u velikim serijama."}, {"g": "Čelik", "n": "Konstrukcijski čelik", "o": "S235JR", "t": "Konstrukcijski čelik", "k": "S235JR", "d": "7,85", "z": "Nosači, ploče, prirubnice", "s": "Dobro se vari i savija", "ob": "Laser, glodanje", "i": "img/s235-konstrukcija.webp", "a": "Čelična konstrukcija od greda spojenih vijcima, crno-bijelo", "p": "Najčešći čelik u radionici. Granica tečenja je 235 MPa, ima ga u svim debljinama i profilima, jeftin je i vari se bez posebne pripreme. Lako se savija i reže laserom.", "u": "Najviše se koristi za nosače, ploče, postolja, prirubnice i zavarene okvire."}, {"g": "Čelik", "n": "Čelik za poboljšanje", "o": "42CrMo4", "t": "Kaljivi čelik", "k": "42CrMo4", "d": "7,85", "z": "Visoko opterećene osovine i klinovi", "s": "Čvrst i žilav", "ob": "Tokarenje, brušenje", "i": "img/klinovi.webp", "a": "Serija tokarenih čeličnih klinova", "p": "Legirani čelik sa kromom i molibdenom. Dolazi poboljšan, sa čvrstoćom oko 1000 MPa, i ostaje žilav pod udarcima. Teže se obrađuje od C45, ali izdrži mnogo više.", "u": "Najviše se koristi za jako opterećene osovine, zupčanike, klinove i klipnjače."}, {"g": "Inox", "n": "Kiselootporni inox", "o": "1.4404 (AISI 316L)", "t": "Kiselootporni inox", "k": "AISI 316L", "d": "8,00", "z": "Hemija, rad uz so i morsku vodu", "s": "Otporniji na hloride od 304", "ob": "Tokarenje, glodanje", "i": "img/w-cahure.webp", "a": "Kutija puna tokarenih metalnih čahura", "p": "Inox kao 304, ali sa dodatkom molibdena i manje ugljika. Zbog toga bolje podnosi hloride, kiseline i morsku vodu. Skuplji je od 304 i teže se obrađuje.", "u": "Najviše se koristi za hemijsku i farmaceutsku opremu, brodske dijelove i uređaje koji rade uz so."}, {"g": "Obojeni metali", "n": "Bakar", "o": "Cu-ETP", "t": "Bakar", "k": "Cu-ETP", "d": "8,90", "z": "Elektro kontakti, sabirnice, elektrode", "s": "Odlično provodi struju i toplotu", "ob": "Glodanje, tokarenje", "i": "img/w-bakar.webp", "a": "Glodalo obrađuje bakreni komad stegnut u škripcu", "p": "Čisti bakar sa najmanje 99,9% bakra. Odlično vodi struju i toplotu. Mekan je i lijepi se za alat, pa traži oštre alate i pažljivo vođenje obrade.", "u": "Najviše se koristi za električne kontakte, sabirnice, elektrode i izmjenjivače toplote."}];
+(function(){
+  const bar=$('#mxt'),img=$('#mxi');
+  const set=(k,anim)=>{const m=MAT[k];
+    bar.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-current',String(j===k)));
+    $('#mxl').textContent=m.g+' · '+m.o;$('#mxn').textContent=m.n;$('#mxp').textContent=m.p;$('#mxu').textContent=m.u;
+    $('#mz').textContent=m.z;$('#ms').textContent=m.s;$('#mo').textContent=m.ob;
+    const nx=new Image();nx.src=m.i;(nx.decode?nx.decode():Promise.resolve()).catch(()=>{}).then(()=>{img.src=m.i;img.alt=m.a;});
+    if(anim&&window.gsap&&!reduce){gsap.fromTo(img,{opacity:.3,scale:1.05},{opacity:1,scale:1,duration:.7,ease:'power2.out'});gsap.fromTo('.mxx>*',{y:16,opacity:0},{y:0,opacity:1,duration:.5,stagger:.05,ease:'power2.out'})}};
+  MAT.forEach((m,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="tn">'+m.t+'</span><span class="to">'+m.k+'</span>';b.addEventListener('click',()=>set(k,true));bar.append(b)});
+  set(0,false);
+  const pre=()=>MAT.forEach(m=>{const i=new Image();i.decoding='async';i.src=m.i;});
+  if('requestIdleCallback' in window) requestIdleCallback(pre,{timeout:2500}); else setTimeout(pre,1500);
+})();
+let lenis=null;
+if(window.gsap&&window.ScrollTrigger&&!reduce){
+  gsap.registerPlugin(ScrollTrigger);
+  lenis=new Lenis({duration:1.2,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
+  lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  // hero
+  gsap.set('.hfade',{opacity:0,y:20});
+  gsap.timeline({delay:.15})
+    .from('.hero-img',{scale:1.18,duration:2.4,ease:'power2.out'},0)
+    .from('.nav',{opacity:0,y:-20,duration:.8,ease:'power3.out'},.2)
+    .from(innerWidth>=900?'.h1 .ln>span':'.h1',innerWidth>=900?{yPercent:110,duration:1.1,ease:'power4.out',stagger:.12}:{y:32,opacity:0,duration:1,ease:'power3.out'},.35)
+    .to('.hfade',{opacity:1,y:0,duration:.9,ease:'power3.out',stagger:.1},.8);
+  gsap.to('.hero-img',{yPercent:10,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero .w',{y:-80,opacity:.2,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  // word reveal
+  gsap.to('#stm .wd',{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.stm',start:'top 65%',end:'bottom 70%',scrub:.6}});
+
+  gsap.from('.mxt button',{y:28,opacity:0,duration:.8,stagger:.05,ease:'power3.out',scrollTrigger:{trigger:'.mxk',start:'top 88%',once:true}});
+  gsap.fromTo('.mxb img',{yPercent:-5},{yPercent:5,ease:'none',scrollTrigger:{trigger:'.mxb',start:'top bottom',end:'bottom top',scrub:true}});
+  // heads + cards
+  gsap.utils.toArray('.bh').forEach(h=>gsap.from(h.querySelectorAll('h2,.bs,.btn'),{y:40,opacity:0,duration:1,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:h,start:'top 85%',once:true}}));
+  gsap.utils.toArray('.card,.sc').forEach(c=>{
+    gsap.from(c,{y:80,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:c,start:'top 92%',once:true}});
+    const im=c.querySelector('img');if(im)gsap.fromTo(im,{scale:1.18},{scale:1,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+  // logos
+  gsap.from('.pa .t>*',{y:36,opacity:0,duration:1,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'.pa',start:'top 85%',once:true}});
+  gsap.from('.pa .mq',{y:40,opacity:0,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.pa .mq',start:'top 92%',once:true}});
+  // poslovi
+  gsap.from('.pe .pt2>*',{y:40,opacity:0,duration:1,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'.pe .pt2',start:'top 85%',once:true}});
+  const fmt=n=>n.toLocaleString('de-DE');
+  const eio=new IntersectionObserver(es=>es.forEach(x=>{ if(!x.isIntersecting) return; eio.unobserve(x.target); x.target._go&&x.target._go(); }),{threshold:.6});
+  gsap.utils.toArray('.erow').forEach(r=>{
+    const cnt=r.querySelector('.ecnt'),end=+cnt.dataset.n,o={v:0};
+    const body=[...r.querySelectorAll('.ehead,.enum span,.ebody h3,.ebody p,.est,.ebtn')];
+    gsap.set(body,{y:28,opacity:0});
+    cnt.textContent='0';
+    const num=r.querySelector('.enum');
+    num._go=()=>{
+      gsap.to(body,{y:0,opacity:1,duration:.9,ease:'power3.out',stagger:.09});
+      gsap.to(o,{v:end,duration:2.4,ease:'power2.out',onUpdate:()=>{cnt.textContent=fmt(Math.round(o.v))},onComplete:()=>{cnt.textContent=fmt(end)}});
+    };
+    eio.observe(num);
+  });
+  gsap.from('.svb .btn',{y:24,opacity:0,duration:.9,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'.svb',start:'top 95%',once:true}});
+  // machine stack (sticky panels: positions from offsetTop, never from the stuck element)
+  const mcs=gsap.utils.toArray('.mc');
+  const desk=innerWidth>=900;
+  mcs.forEach((m,i)=>{
+    const T=()=>m.offsetTop, H=()=>m.offsetHeight;
+    gsap.fromTo(m.querySelector('.mcimg img'),{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{start:()=>T()-innerHeight,end:()=>T()+H(),scrub:true}});
+    const nx=mcs[i+1];
+    if(nx&&desk) gsap.to(m,{scale:.94,'--dim':.72,ease:'none',scrollTrigger:{start:()=>nx.offsetTop-innerHeight,end:()=>nx.offsetTop,scrub:true}});
+  });
+  addEventListener('load',()=>ScrollTrigger.refresh());
+  gsap.from('.mch>*',{y:40,opacity:0,duration:1,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.mch',start:'top 85%',once:true}});
+  // about
+  gsap.fromTo('.ab-img img',{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:'.ab',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('.ab-img',{clipPath:'inset(18% 0 18% 0)',duration:1.4,ease:'power3.out',scrollTrigger:{trigger:'.ab',start:'top 75%',once:true}});
+  gsap.from('.ab-t>*',{y:48,opacity:0,duration:1.1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.ab',start:'top 55%',once:true}});
+  // cta
+  gsap.from('.cc .w>*',{y:40,opacity:0,duration:1,stagger:.12,ease:'power3.out',scrollTrigger:{trigger:'.cc',start:'top 75%',once:true}});
+  // footer
+  gsap.from('.big span',{yPercent:100,duration:1.3,ease:'power4.out',stagger:.08,scrollTrigger:{trigger:'.big',start:'top 95%',once:true}});
+  // anchors
+  document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id.length>1&&$(id)){e.preventDefault();lenis.scrollTo(id,{offset:0,duration:1.3})}}));
+}else{
+  document.querySelectorAll('#stm .wd').forEach(w=>w.style.opacity=1);
+  document.querySelectorAll('.hfade').forEach(e=>e.style.opacity=1);
+}
+  // procitaj vise
+  document.querySelectorAll('.ebtn').forEach(b=>{
+    const box=document.getElementById(b.getAttribute('aria-controls'));
+    b.addEventListener('click',()=>{
+      const open=b.getAttribute('aria-expanded')==='true';
+      b.setAttribute('aria-expanded',String(!open));
+      b.textContent=open?'Pročitaj više':'Pročitaj manje';
+      const done=()=>{ if(window.ScrollTrigger) ScrollTrigger.refresh(); };
+      if(!open){
+        box.hidden=false;
+        if(window.gsap&&!reduce){gsap.fromTo(box,{height:0,opacity:0},{height:'auto',opacity:1,duration:.7,ease:'power3.out',onComplete:()=>{box.style.height='';done()}});}
+        else done();
+      }else{
+        if(window.gsap&&!reduce){gsap.to(box,{height:0,opacity:0,duration:.5,ease:'power3.inOut',onComplete:()=>{box.hidden=true;box.style.height='';box.style.opacity='';done()}});}
+        else{box.hidden=true;done();}
+      }
+    });
+  });
+</script>
+</body>
+</html>
