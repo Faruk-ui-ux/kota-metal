@@ -281,6 +281,25 @@ footer{padding:0 0 0;overflow:hidden}
 .ft{row-gap:32px;padding-bottom:56px}.ft>div:nth-child(4){grid-column:1/-1}.ft>div:nth-child(4) ul{display:flex;gap:24px;flex-wrap:wrap}.ft>div:nth-child(4) .note{margin-top:16px}
 .ab{padding:96px 0}.ab-t .h2{font-size:36px;line-height:44px}
 }
+
+/* upit modal */
+.um{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,.72)}
+.um.open{display:flex}
+.um-box{position:relative;width:min(100%,560px);max-height:88vh;overflow-y:auto;background:#111;border:1px solid rgba(255,255,255,.12);border-radius:2px;padding:40px}
+.um-close{position:absolute;top:16px;right:16px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;font-size:28px;line-height:1;cursor:pointer}
+.um-close:hover{color:#e30613}
+.um h3{font-size:32px;line-height:40px;font-weight:500;letter-spacing:-.01em}
+.um-sub{margin-top:8px;color:rgba(255,255,255,.72);font-size:15px;line-height:22px}
+.um-form{margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.um-form label{display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:18px;color:rgba(255,255,255,.72)}
+.um-form label.wide{grid-column:1/-1}
+.um-form input,.um-form select,.um-form textarea{background:#1a1a1a;border:1px solid rgba(255,255,255,.18);border-radius:2px;color:#fff;font:inherit;font-size:15px;padding:12px;min-height:44px}
+.um-form textarea{resize:vertical;min-height:72px}
+.um-form input:focus,.um-form select:focus,.um-form textarea:focus{outline:2px solid #e30613;outline-offset:1px}
+.um-form .btn{grid-column:1/-1;margin-top:8px;width:100%}
+.um-note{grid-column:1/-1;font-size:13px;line-height:18px;color:rgba(255,255,255,.55)}
+.um-sent{margin-top:28px;font-size:16px;line-height:26px;color:rgba(255,255,255,.88)}
+@media (max-width:599px){.um-box{padding:28px 20px}.um-form{grid-template-columns:1fr}.um h3{font-size:26px;line-height:34px}}
 </style>
 </head>
 <body>
@@ -392,6 +411,27 @@ footer{padding:0 0 0;overflow:hidden}
 
 <a class="fab" href="#" aria-label="Pišite nam na Viber ili WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6 6.5l1-1.6-2-1-1 .8c-1-.5-1.9-1.4-2.4-2.4l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
 
+<div class="um" id="umModal" role="dialog" aria-modal="true" aria-labelledby="umH" aria-hidden="true">
+  <div class="um-box">
+    <button type="button" class="um-close" aria-label="Zatvori">&times;</button>
+    <h3 id="umH">Pošaljite upit</h3>
+    <p class="um-sub">Popunite podatke, a mi se javljamo sa ponudom u roku od dva radna dana.</p>
+    <form class="um-form" id="umForm">
+      <label>Ime i prezime<input type="text" name="ime" required autocomplete="name"></label>
+      <label>Firma<input type="text" name="firma" autocomplete="organization"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Telefon<input type="tel" name="telefon" autocomplete="tel"></label>
+      <label>Materijal<select name="materijal" id="umMat"><option value="">Nije poznato / drugo</option></select></label>
+      <label>Broj komada<input type="number" name="komada" min="1" value="1"></label>
+      <label class="wide">Crtež (PDF, DWG, STEP, DXF, JPG, PNG)<input type="file" name="crtez" accept=".pdf,.dwg,.step,.stp,.dxf,.jpg,.jpeg,.png"></label>
+      <label class="wide">Napomena<textarea name="napomena" rows="3" placeholder="Tolerancije, rok, dodatne napomene..."></textarea></label>
+      <p class="um-note">Dugme ispod otvara vaš mail program sa popunjenim podacima — tamo priložite crtež i pošaljite.</p>
+      <button type="submit" class="btn btn-w">Pošalji upit</button>
+    </form>
+    <div class="um-sent" hidden>Hvala! Otvorili smo vaš mail program sa popunjenim podacima. Priložite crtež i pošaljite — javljamo se u roku od dva radna dana.</div>
+  </div>
+</div>
+
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
 <script src="vendor/lenis.min.js"></script>
@@ -405,6 +445,39 @@ const nav=$('#nav');addEventListener('scroll',()=>nav.classList.toggle('solid',s
 
 // materijali
 const MAT=[{"g": "Čelik", "n": "Čelik veće čvrstoće", "o": "S355J2", "k": "S355J2", "d": "7,85", "z": "Opterećene konstrukcije, navojne čahure", "s": "Čvršći od S235, i dalje se vari", "ob": "Tokarenje, glodanje, laser", "i": "img/cahure.webp", "a": "Tokarene čelične čahure sa navojem", "p": "Konstrukcijski čelik sa granicom tečenja od najmanje 355 MPa. Oznaka J2 znači da je udarna žilavost provjerena do -20 °C, pa ne puca na hladnoći. Čvršći je od S235, a i dalje se dobro vari.", "t": "Čelik", "u": "Najviše se koristi za nosive okvire mašina, dizalice, ušice, ploče i navojne čahure koje drže veći teret."}, {"g": "Čelik", "n": "Čelik za strojne dijelove", "o": "C45", "k": "C45", "d": "7,85", "z": "Osovine, klinovi, zupčanici", "s": "Može se kaliti", "ob": "Tokarenje, glodanje", "i": "img/c45-dijelovi.webp", "a": "Gotovi tokareni i glodani strojni dijelovi", "p": "Ugljični čelik sa oko 0,45% ugljika. Poslije obrade se može poboljšati ili površinski kaliti, pa je površina tvrda i otporna na habanje, a jezgro ostaje žilavo. Slabije se vari od S235.", "t": "Strojni čelik", "u": "Najviše se koristi za osovine, vratila, klinove, zupčanike i osovinice koji se okreću i troše."}, {"g": "Inox", "n": "Nehrđajući čelik", "o": "1.4301 (AISI 304)", "k": "AISI 304", "d": "7,90", "z": "Prehrambena industrija, prirubnice", "s": "Otporan na koroziju", "ob": "Glodanje, tokarenje, laser", "i": "img/prirubnice.webp", "a": "Glodane prirubnice na tehničkom crtežu", "p": "Nehrđajući čelik sa oko 18% kroma i 8% nikla. Ne hrđa u vlazi, lako se čisti i nije magnetičan. Dobro se vari, ali se tokari sporije od običnog čelika jer očvršćava pod nožem.", "t": "Inox", "u": "Najviše se koristi za opremu u pogonima hrane i pića, kuhinje, rezervoare, prirubnice i sanitarne dijelove."}, {"g": "Aluminij", "n": "Aluminij", "o": "EN AW-6082", "k": "EN AW-6082", "d": "2,70", "z": "Kućišta, nosači, ploče za naprave", "s": "Lagan, brzo se obrađuje", "ob": "Glodanje, tokarenje, laser", "i": "img/kuciste.webp", "a": "Glodano aluminijsko kućište", "p": "Aluminij sa magnezijem i silicijem, otprilike tri puta lakši od čelika. Brzo se gloda, pa je gotov dio jeftiniji. Dobro se vari i može se eloksirati u boji.", "t": "Aluminij", "u": "Najviše se koristi za kućišta, nosače, ploče za naprave i dijelove koji moraju biti laki."}, {"g": "Aluminij", "n": "Aluminij visoke čvrstoće", "o": "EN AW-7075", "k": "EN AW-7075", "d": "2,81", "z": "Naprave, kalupi, brzi dijelovi mašina", "s": "Čvrst kao čelik, ne vari se", "ob": "Glodanje", "i": "img/ventil.webp", "a": "Glodani aluminijski ventilski blok", "p": "Aluminij sa cinkom, čvrstoćom blizu čelika, a jedna trećina težine. Teže se vari i skuplji je od 6082. Zato ga biramo samo kad dio mora biti i lagan i jak.", "t": "Tvrdi aluminij", "u": "Najviše se koristi za naprave, kalupe, dijelove avio opreme i brze dijelove mašina."}, {"g": "Mesing", "n": "Mesing", "o": "CuZn39Pb3", "k": "CuZn39Pb3", "d": "8,47", "z": "Fitinzi, čahure, sitni tokareni dijelovi", "s": "Najlakše se tokari", "ob": "Tokarenje, glodanje", "i": "img/mesing.webp", "a": "Tokareni mesingani fitinzi", "p": "Mesing sa malo olova, zbog kojeg se strugotina lomi sama. Zato se tokari najbrže i najčišće od svih metala koje radimo, a površina ostaje glatka i sjajna.", "t": "Mesing", "u": "Najviše se koristi za fitinge, ventile, čahure i sitne tokarene dijelove u velikim serijama."}, {"g": "Čelik", "n": "Konstrukcijski čelik", "o": "S235JR", "t": "Konstrukcijski čelik", "k": "S235JR", "d": "7,85", "z": "Nosači, ploče, prirubnice", "s": "Dobro se vari i savija", "ob": "Laser, glodanje", "i": "img/s235-konstrukcija.webp", "a": "Čelična konstrukcija od greda spojenih vijcima, crno-bijelo", "p": "Najčešći čelik u radionici. Granica tečenja je 235 MPa, ima ga u svim debljinama i profilima, jeftin je i vari se bez posebne pripreme. Lako se savija i reže laserom.", "u": "Najviše se koristi za nosače, ploče, postolja, prirubnice i zavarene okvire."}, {"g": "Čelik", "n": "Čelik za poboljšanje", "o": "42CrMo4", "t": "Kaljivi čelik", "k": "42CrMo4", "d": "7,85", "z": "Visoko opterećene osovine i klinovi", "s": "Čvrst i žilav", "ob": "Tokarenje, brušenje", "i": "img/klinovi.webp", "a": "Serija tokarenih čeličnih klinova", "p": "Legirani čelik sa kromom i molibdenom. Dolazi poboljšan, sa čvrstoćom oko 1000 MPa, i ostaje žilav pod udarcima. Teže se obrađuje od C45, ali izdrži mnogo više.", "u": "Najviše se koristi za jako opterećene osovine, zupčanike, klinove i klipnjače."}, {"g": "Inox", "n": "Kiselootporni inox", "o": "1.4404 (AISI 316L)", "t": "Kiselootporni inox", "k": "AISI 316L", "d": "8,00", "z": "Hemija, rad uz so i morsku vodu", "s": "Otporniji na hloride od 304", "ob": "Tokarenje, glodanje", "i": "img/w-cahure.webp", "a": "Kutija puna tokarenih metalnih čahura", "p": "Inox kao 304, ali sa dodatkom molibdena i manje ugljika. Zbog toga bolje podnosi hloride, kiseline i morsku vodu. Skuplji je od 304 i teže se obrađuje.", "u": "Najviše se koristi za hemijsku i farmaceutsku opremu, brodske dijelove i uređaje koji rade uz so."}, {"g": "Obojeni metali", "n": "Bakar", "o": "Cu-ETP", "t": "Bakar", "k": "Cu-ETP", "d": "8,90", "z": "Elektro kontakti, sabirnice, elektrode", "s": "Odlično provodi struju i toplotu", "ob": "Glodanje, tokarenje", "i": "img/w-bakar.webp", "a": "Glodalo obrađuje bakreni komad stegnut u škripcu", "p": "Čisti bakar sa najmanje 99,9% bakra. Odlično vodi struju i toplotu. Mekan je i lijepi se za alat, pa traži oštre alate i pažljivo vođenje obrade.", "u": "Najviše se koristi za električne kontakte, sabirnice, elektrode i izmjenjivače toplote."}];
+
+// upit modal
+(function(){
+  const modal=$('#umModal'),form=$('#umForm'),sent=modal.querySelector('.um-sent'),matSel=$('#umMat');
+  MAT.forEach(m=>{const o=document.createElement('option');o.value=m.k;o.textContent=m.t+' ('+m.k+')';matSel.append(o)});
+  const openers=[...document.querySelectorAll('a')].filter(a=>a.textContent.trim()==='Pošalji crtež');
+  let lastFocus=null;
+  const openModal=e=>{e.preventDefault();e.stopImmediatePropagation();lastFocus=document.activeElement;modal.classList.add('open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';form.hidden=false;sent.hidden=true;form.reset();modal.querySelector('input[name="ime"]').focus()};
+  const closeModal=()=>{modal.classList.remove('open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
+  openers.forEach(a=>a.addEventListener('click',openModal));
+  modal.querySelector('.um-close').addEventListener('click',closeModal);
+  modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))closeModal()});
+  form.addEventListener('submit',e=>{
+    e.preventDefault();
+    const d=new FormData(form),file=d.get('crtez');
+    const lines=[
+      'Ime i prezime: '+(d.get('ime')||''),
+      'Firma: '+(d.get('firma')||''),
+      'Email: '+(d.get('email')||''),
+      'Telefon: '+(d.get('telefon')||''),
+      'Materijal: '+(matSel.value?matSel.options[matSel.selectedIndex].textContent:'Nije poznato / drugo'),
+      'Broj komada: '+(d.get('komada')||''),
+      'Napomena: '+(d.get('napomena')||''),
+      file&&file.name?'Fajl za priložiti uz mail: '+file.name:''
+    ].filter(Boolean);
+    const subject=encodeURIComponent('Upit za ponudu – '+(d.get('ime')||'KOTA Metal'));
+    const body=encodeURIComponent(lines.join('\n'));
+    window.location.href='mailto:upit@kota-metal.ba?subject='+subject+'&body='+body;
+    form.hidden=true;sent.hidden=false;
+  });
+})();
+
 (function(){
   const bar=$('#mxt'),img=$('#mxi');
   const set=(k,anim)=>{const m=MAT[k];
