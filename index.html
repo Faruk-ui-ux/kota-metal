@@ -123,16 +123,16 @@ a{color:inherit}
 .pe .pt2{text-align:left;max-width:none;margin:0}
 .pe .pt2 .bs{color:rgba(255,255,255,.88)}
 .elist{margin-top:72px;display:grid;gap:16px}
-.erow{display:grid;grid-template-columns:1fr 1fr;background:#0d0d0d;border-radius:2px;overflow:hidden;min-height:440px}
+.erow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#0d0d0d;border-radius:2px;overflow:hidden;min-height:440px}
 .erow.rev .eimg{order:2}
 .eimg{position:relative;overflow:hidden;background:#111}
 .eimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.85);transition:filter .6s,transform .9s}
-.erow:hover .eimg img{filter:none;transform:scale(1.04)}
+.erow:hover .eimg img{filter:none;transform:scale(1.03)}
 .ebody{padding:48px;display:flex;flex-direction:column;justify-content:center}
 .ehead{display:flex;justify-content:space-between;align-items:center}
 .elg{filter:brightness(0) invert(1);opacity:.9;width:auto}
 .elb{font-size:16px;line-height:24px;letter-spacing:.02em;color:rgba(255,255,255,.62)}
-.enum{margin-top:40px;font-size:168px;line-height:168px;letter-spacing:-.03em;font-weight:400}
+.enum{margin-top:40px;font-size:168px;line-height:168px;letter-spacing:-.03em;font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
 .enum i{font-style:normal}
 .enum span{font-size:24px;line-height:32px;letter-spacing:0;margin-left:12px;color:rgba(255,255,255,.65)}
 .ebody h3{margin-top:24px;font-size:28px;line-height:36px;letter-spacing:-.01em;font-weight:400}
@@ -188,7 +188,7 @@ footer{padding:0 0 0;overflow:hidden}
   .stm p{font-size:36px;line-height:44px}
 }
 @media (max-width:1199px){.h2{font-size:64px;line-height:72px}.mch{flex-direction:column;align-items:flex-start;gap:16px}}
-@media (max-width:899px){.pa{padding-bottom:120px}.pa .mq{margin-top:40px}.pa .mqt li{width:160px;height:112px;margin-right:12px}.pa .mqt img{zoom:.68}.pe{padding-bottom:96px}.elist{margin-top:40px;gap:12px}.erow{grid-template-columns:1fr;min-height:0}.erow.rev .eimg{order:0}.eimg{height:220px}.ebody{padding:24px 20px 28px}.enum{margin-top:24px;font-size:120px;line-height:120px}.ebody h3{font-size:24px;line-height:32px}.est{grid-template-columns:1fr 1fr;gap:12px 24px}.elg{zoom:.85}
+@media (max-width:899px){.pa{padding-bottom:120px}.pa .mq{margin-top:40px}.pa .mqt li{width:160px;height:112px;margin-right:12px}.pa .mqt img{zoom:.68}.pe{padding-bottom:96px}.elist{margin-top:40px;gap:12px}.erow{grid-template-columns:minmax(0,1fr);min-height:0}.erow.rev .eimg{order:0}.eimg{height:220px}.ebody{padding:24px 20px 28px}.enum{margin-top:24px;font-size:120px;line-height:120px}.ebody h3{font-size:24px;line-height:32px}.est{grid-template-columns:1fr 1fr;gap:12px 24px}.elg{zoom:.85}
   .w,.nav{padding-left:20px;padding-right:20px}
   .h1{font-size:44px;line-height:48px}
   .hero .w{padding:0 20px}
@@ -360,7 +360,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .big{font-size:34vw;margin:0 -1vw}
 .fab{transition:transform .3s cubic-bezier(.2,.7,.2,1),opacity .3s}.fab:hover{transform:scale(1.08)}.fab.off{opacity:0;pointer-events:none;transform:translateY(16px)}
 .erow .eimg img{will-change:transform}
-@media (hover:none){.erow.act .eimg img{filter:none;transform:scale(1.04)}.sc.act img{filter:grayscale(0) contrast(1.05) brightness(.9)}.sc img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .9s}.erow .eimg img{transition:filter .9s,transform 1.2s}}
+@media (hover:none){.erow.act .eimg img{filter:none;transform:scale(1.03)}.sc.act img{filter:grayscale(0) contrast(1.05) brightness(.9)}.sc img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .9s}.erow .eimg img{transition:filter .9s,transform 1.2s}}
 @media (max-width:389px){.h1{font-size:36px;line-height:40px}}
 @media (max-width:359px){.mxt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mxt .tn{font-size:18px;line-height:24px;white-space:normal}.mxt button{padding:12px}.mxx h3{font-size:36px;line-height:44px}}
 @media (prefers-reduced-motion:reduce){.nav{transition:none}.fab{transition:none}}
@@ -621,7 +621,7 @@ if(window.gsap&&window.ScrollTrigger){
     ScrollTrigger.create({trigger:num,start:'top 92%',once:true,onEnter:()=>gsap.to(o,{v:end,duration:2.2,ease:'power2.out',onUpdate:()=>{cnt.textContent=fmt(Math.round(o.v))},onComplete:()=>{cnt.textContent=fmt(end)}})});
     const ei=r.querySelector('.eimg');
     gsap.from(ei,{clipPath:'inset(0 0 100% 0)',duration:1.3,ease:'power4.out',scrollTrigger:{trigger:r,start:'top 88%',once:true}});
-    gsap.from(ei.querySelector('img'),{scale:1.25,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 88%',once:true}});
+    const eim=ei.querySelector('img');gsap.fromTo(eim,{scale:1.08,transition:'none'},{scale:1,duration:1.4,ease:'power3.out',clearProps:'transform,transition',scrollTrigger:{trigger:r,start:'top 88%',once:true}});
     ScrollTrigger.create({trigger:r,start:'top 62%',end:'bottom 38%',toggleClass:{targets:r,className:'act'}});
   });
   gsap.utils.toArray('.sc').forEach(c=>ScrollTrigger.create({trigger:c,start:'top 62%',end:'bottom 38%',toggleClass:{targets:c,className:'act'}}));
