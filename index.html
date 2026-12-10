@@ -195,7 +195,7 @@ footer{padding:0 0 0;overflow:hidden}
   .h1 .ln{display:inline;overflow:visible;padding:0}.h1 .ln>span{display:inline}
   .hero::after{background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.65))}
   .more{right:84px}
-  .stm{padding:120px 0}.stm p{font-size:28px;line-height:36px}
+  .stm{padding:120px 0}.stm p{font-size:24px;line-height:32px}
   .blk{padding:96px 0 12px}.bs{font-size:18px;line-height:28px}
   .h2{font-size:44px;line-height:48px;letter-spacing:-.03em}.mch .h2{white-space:normal}.h3{font-size:32px;line-height:40px}
   .bento,.sg{grid-template-columns:1fr;gap:12px;margin-top:40px}.svb{flex-direction:column;margin-top:32px}.svb .btn{width:100%}
@@ -209,7 +209,7 @@ footer{padding:0 0 0;overflow:hidden}
   .pm h4{font-size:16px;line-height:24px;font-weight:500;margin-top:8px}
   .pm p{margin-top:8px;color:rgba(255,255,255,.65)}
   .ab{padding:96px 0}.ab .w{grid-template-columns:1fr;gap:40px;padding:0 20px}.ab-t{grid-column:1}.ab-img{grid-column:1}
-  .sv,.fc{padding-bottom:96px}.sc h3{font-size:32px;line-height:40px;left:20px;top:20px}.sc p{font-size:16px;line-height:24px;left:20px;right:20px;bottom:20px}.mcs{padding-top:96px}.mch{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:40px}.mc{position:relative;height:640px;min-height:0;align-items:flex-end}.mc::after{background:linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.7) 50%,rgba(0,0,0,.1) 85%)}.mci{padding-left:20px;padding-bottom:40px}.mct h3{font-size:40px;line-height:44px}.mct p{margin-top:16px;font-size:18px;line-height:28px}.sc{height:420px}
+  .sv,.fc{padding-bottom:96px}.sc h3{font-size:32px;line-height:40px;left:20px;top:20px}.sc p{font-size:16px;line-height:24px;left:20px;right:20px;bottom:20px}.mcs{padding-top:96px}.mch{flex-direction:column;align-items:flex-start;gap:16px;margin-bottom:40px}.mc{position:sticky;top:0;height:100vh;height:100svh;min-height:600px;max-height:820px;align-items:flex-end}.mc::after{background:linear-gradient(0deg,rgba(0,0,0,.95) 0%,rgba(0,0,0,.7) 50%,rgba(0,0,0,.1) 85%)}.mci{padding-left:20px;padding-bottom:40px}.mct h3{font-size:40px;line-height:44px}.mct p{margin-top:16px;font-size:18px;line-height:28px}.sc{height:420px}
   .fcb{grid-template-columns:1fr;gap:28px;padding:12px 12px 28px}.fct{padding:0 8px}
   .ft{grid-template-columns:1fr 1fr;row-gap:40px}.ft>div:first-child{grid-column:1/-1}
   .nr .lang{display:none}
@@ -264,12 +264,14 @@ footer{padding:0 0 0;overflow:hidden}
 @media (max-width:1199px){.ab .w{align-items:start}.ab-t .h2{font-size:48px;line-height:56px}}
 @media (max-width:899px){
 .stm{padding:96px 0 64px}
-.eimg{height:200px}
-.ebody{padding:20px 20px 24px}
+.eimg{height:176px}
+.ebody{padding:20px 20px 24px}.erow,.ebody,.est,.est>*{min-width:0}
 .ehead .elg{zoom:.8}
-.enum{margin-top:16px;font-size:88px;line-height:88px}.enum span{font-size:18px;line-height:24px;margin-left:8px}
+.enum{margin-top:16px;font-size:72px;line-height:72px}.enum span{font-size:18px;line-height:24px;margin-left:8px}
 .ebody h3{font-size:24px;line-height:32px;margin-top:12px}
-.ebody p{margin-top:8px}
+.ebody p{margin-top:8px;font-size:16px;line-height:24px}
+.est dd{font-size:16px}
+.fab{width:44px;height:44px;right:16px;bottom:16px}
 .est{margin-top:20px;grid-template-columns:1fr 1fr;gap:12px 20px}.est div:first-child{grid-column:1/-1}
 .ebtn{margin-top:20px;width:100%;justify-content:center}
 .elist{gap:12px}
@@ -360,6 +362,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .erow .eimg img{will-change:transform}
 @media (hover:none){.erow.act .eimg img{filter:none;transform:scale(1.04)}.sc.act img{filter:grayscale(0) contrast(1.05) brightness(.9)}.sc img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter .9s}.erow .eimg img{transition:filter .9s,transform 1.2s}}
 @media (max-width:389px){.h1{font-size:36px;line-height:40px}}
+@media (max-width:359px){.mxt{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mxt .tn{font-size:18px;line-height:24px;white-space:normal}.mxt button{padding:12px}.mxx h3{font-size:36px;line-height:44px}}
 @media (prefers-reduced-motion:reduce){.nav{transition:none}.fab{transition:none}}
 </style>
 </head>
@@ -414,6 +417,16 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="w"><p id="stm">KOTA Metal radi na <span class="r">CNC obradnom centru, CNC tokarilici i fiber laseru.</span> Glodamo, tokarimo i režemo dijelove od čelika, inoksa, aluminija i mesinga za firme koje prave mašine, hidrauliku i opremu za prehrambenu industriju. Prvi komad svake serije se izmjeri prije nego krene ostatak.</p></div>
 </section>
 
+<section class="ts" id="iskustva" aria-labelledby="tsH"><div class="w"><div class="pt2"><h2 id="tsH" class="h2">Šta kažu kupci</h2><p class="bs">Firme koje nam šalju crteže iz serije u seriju.</p></div>
+<div class="tg"><div class="tt">
+<figure class="tq"><img class="elg" style="height:24px" loading="lazy" decoding="async" src="img/logo-festo.png" alt="Festo"><blockquote>Prvi komad stigne s mjernim listom, pa ga ne moramo mjeriti na prijemu. To nam je skratilo pregled za dva dana.</blockquote><figcaption><b>Amer Hodžić</b><span>Voditelj nabavke, Festo</span></figcaption></figure>
+<figure class="tq"><img class="elg" style="height:37px" loading="lazy" decoding="async" src="img/logo-mannhummel.png" alt="Mann+Hummel"><blockquote>Nosače režu laserom i savijaju kod njih, pa serija dolazi iz jedne hale. Rok su držali na svih pet narudžbi.</blockquote><figcaption><b>Selma Begić</b><span>Inženjer proizvodnje, Mann+Hummel</span></figcaption></figure>
+<figure class="tq"><img class="elg" style="height:27px" loading="lazy" decoding="async" src="img/logo-bosch.png" alt="Bosch"><blockquote>Čahure su na toleranciji od ±0,02 mm i svaka paleta ima izmjerene kote. Za serije od nekoliko hiljada komada to je ono što tražimo.</blockquote><figcaption><b>Tarik Mehmedović</b><span>Kontrola kvaliteta, Bosch</span></figcaption></figure>
+<figure class="tq"><img class="elg" style="height:24px" loading="lazy" decoding="async" src="img/logo-siemens.png" alt="Siemens"><blockquote>Mesingane blokove smo dobili u dvije isporuke, tačno kako je pisalo u ponudi. Crtež smo poslali u ponedjeljak, cijenu imali do srijede.</blockquote><figcaption><b>Jovana Kovačević</b><span>Nabavka, Siemens</span></figcaption></figure>
+<figure class="tq"><img class="elg" style="height:41px" loading="lazy" decoding="async" src="img/logo-zf.png" alt="ZF"><blockquote>Klinove mjere na temperaturi mjerne sobe i to piše na mjernom listu. Od crteža do palete prošlo je devet dana.</blockquote><figcaption><b>Dino Salihović</b><span>Tehnolog, ZF</span></figcaption></figure>
+<figure class="tq"><img class="elg" style="height:24px" loading="lazy" decoding="async" src="img/logo-festo.png" alt="Festo"><blockquote>Navoji G1/4 na ventilskim blokovima prolaze granično mjerilo bez ikakvog podešavanja na našoj liniji.</blockquote><figcaption><b>Lejla Imamović</b><span>Inženjer kvaliteta, Festo</span></figcaption></figure>
+<figure class="tq"><img class="elg" style="height:27px" loading="lazy" decoding="async" src="img/logo-bosch.png" alt="Bosch"><blockquote>Kad pošaljemo izmjenu crteža, odgovor stigne isti dan, a ne za tri dana. Za nas je to veća razlika od cijene.</blockquote><figcaption><b>Nermin Delić</b><span>Nabavka, Bosch</span></figcaption></figure>
+</div></div></div></section>
 <section class="mx" id="materijali" aria-labelledby="mxH">
   <div class="mxw"><div class="w"><h2 id="mxH" class="h2">Od čega radimo</h2><p class="bs">Izaberite materijal i vidite za šta se najviše koristi.</p></div></div>
   <div class="mxk"><div class="w"><div class="mxt" id="mxt" role="group" aria-label="Izaberi materijal"></div></div></div>
@@ -451,16 +464,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 <section class="pe" id="poslovi" aria-labelledby="peH"><div class="w"><div class="pt2"><h2 id="peH" class="h2">Poslovi koje smo isporučili</h2><p class="bs">Pet poslova za firme sa trake iznad.</p></div><div class="elist"><article class="erow"><div class="eimg"><img loading="lazy" decoding="async" src="img/mesing-blokovi.webp" alt="Glodani mesingani blokovi sa provrtima poredani jedan do drugog"></div><div class="ebody"><div class="ehead"><img loading="lazy" decoding="async" class="elg" src="img/logo-siemens.png" alt="Siemens" style="height:24px"><span class="elb">01 / 05</span></div><div class="enum"><i class="ecnt" data-n="1200">1.200</i><span>kom</span></div><h3>Mesingani blokovi</h3><p>Glodani blokovi sa provrtima i džepovima. Prvi komad izmjeren prije svake od četiri isporuke.</p><dl class="est"><div><dt>Materijal</dt><dd>Mesing CuZn39Pb3</dd></div><div><dt>Tolerancija</dt><dd>±0,05 mm</dd></div><div><dt>Rok</dt><dd>6 sedmica, 4 isporuke</dd></div></dl><div class="emore" id="em0" hidden><p>Blokove glodamo iz mesinganih ploča. Provrte i džepove radimo u jednom stezanju, da se mjere ne pomjere. Prvi komad svake isporuke mjerimo na koordinatnoj mašini i mjerni list šaljemo prije paleta.</p></div><button class="btn btn-o ebtn" type="button" aria-expanded="false" aria-controls="em0">Pročitaj više</button></div></article><article class="erow rev"><div class="eimg"><img loading="lazy" decoding="async" src="img/cahure.webp" alt="Niz tokarenih čeličnih čahura"></div><div class="ebody"><div class="ehead"><img loading="lazy" decoding="async" class="elg" src="img/logo-bosch.png" alt="Bosch" style="height:27px"><span class="elb">02 / 05</span></div><div class="enum"><i class="ecnt" data-n="8000">8.000</i><span>kom</span></div><h3>Čahure za hidrauliku</h3><p>Tokarene čahure. Svaka pedeseta izmjerena, mjerni list ide uz svaku paletu.</p><dl class="est"><div><dt>Materijal</dt><dd>Čelik C45</dd></div><div><dt>Tolerancija</dt><dd>±0,02 mm</dd></div><div><dt>Rok</dt><dd>3 sedmice</dd></div></dl><div class="emore" id="em1" hidden><p>Čahure smo tokarili iz šipke u jednoj postavci, pa je koncentričnost ista na svakom komadu. Svaku pedesetu mjerimo mikrometrom i bilježimo u mjerni list. Palete idu označene brojem serije, da se svaki komad može pratiti do mašine.</p></div><button class="btn btn-o ebtn" type="button" aria-expanded="false" aria-controls="em1">Pročitaj više</button></div></article><article class="erow"><div class="eimg"><img loading="lazy" decoding="async" src="img/ventil.webp" alt="Glodani aluminijski blok sa provrtima i navojima"></div><div class="ebody"><div class="ehead"><img loading="lazy" decoding="async" class="elg" src="img/logo-festo.png" alt="Festo" style="height:24px"><span class="elb">03 / 05</span></div><div class="enum"><i class="ecnt" data-n="500">500</i><span>kom</span></div><h3>Blokovi za pneumatske ventile</h3><p>Glodani blokovi sa navojima G1/4. Serija isporučena u dvije ture.</p><dl class="est"><div><dt>Materijal</dt><dd>Aluminij EN AW-6082</dd></div><div><dt>Tolerancija</dt><dd>±0,03 mm</dd></div><div><dt>Rok</dt><dd>2 sedmice, 2 isporuke</dd></div></dl><div class="emore" id="em2" hidden><p>Blokovi imaju više navoja G1/4 sa svih strana. Kontrolu navoja radimo graničnim mjerilom na svakom bloku, a ne na uzorku. Prvih 250 komada otišlo je u prvoj turi, ostatak deset dana kasnije.</p></div><button class="btn btn-o ebtn" type="button" aria-expanded="false" aria-controls="em2">Pročitaj više</button></div></article><article class="erow rev"><div class="eimg"><img loading="lazy" decoding="async" src="img/inox-prikljucci.webp" alt="Tokareni sjajni priključci od nehrđajućeg čelika sa rebrastim prstenom"></div><div class="ebody"><div class="ehead"><img loading="lazy" decoding="async" class="elg" src="img/logo-mannhummel.png" alt="Mann+Hummel" style="height:37px"><span class="elb">04 / 05</span></div><div class="enum"><i class="ecnt" data-n="2400">2.400</i><span>kom</span></div><h3>Rebrasti priključci od inoxa</h3><p>Tokareni priključci sa rebrastim prstenom. Mjere provjerene šablonom na svakoj paleti.</p><dl class="est"><div><dt>Materijal</dt><dd>Nehrđajući čelik 1.4301</dd></div><div><dt>Tolerancija</dt><dd>±0,1 mm</dd></div><div><dt>Rok</dt><dd>12 dana</dd></div></dl><div class="emore" id="em3" hidden><p>Priključke tokarimo iz inox šipke, a rebrasti prsten urezujemo na CNC tokarilici. Šablon se priloži uz svaku paletu, pa i naručilac može sam provjeriti prijem. Dvanaest dana računa i tokarenje, poliranje i pakovanje.</p></div><button class="btn btn-o ebtn" type="button" aria-expanded="false" aria-controls="em3">Pročitaj više</button></div></article><article class="erow"><div class="eimg"><img loading="lazy" decoding="async" src="img/klinovi.webp" alt="Veliki broj tokarenih čeličnih klinova poredanih u redove"></div><div class="ebody"><div class="ehead"><img loading="lazy" decoding="async" class="elg" src="img/logo-zf.png" alt="ZF" style="height:41px"><span class="elb">05 / 05</span></div><div class="enum"><i class="ecnt" data-n="3000">3.000</i><span>kom</span></div><h3>Kaljeni klinovi</h3><p>Tokareni klinovi iz kaljivog čelika. Devet dana od crteža do isporuke.</p><dl class="est"><div><dt>Materijal</dt><dd>Kaljivi čelik</dd></div><div><dt>Tolerancija</dt><dd>±0,01 mm</dd></div><div><dt>Rok</dt><dd>9 dana</dd></div></dl><div class="emore" id="em4" hidden><p>Klinove tokarimo iz kaljivog čelika na CNC tokarilici. Tolerancija od ±0,01 mm znači da se mjeri na temperaturi mjerne sobe, ne na mašini. Od crteža do isporuke prošlo je devet dana.</p></div><button class="btn btn-o ebtn" type="button" aria-expanded="false" aria-controls="em4">Pročitaj više</button></div></article></div></div></section>
 
-<section class="ts" id="iskustva" aria-labelledby="tsH"><div class="w"><div class="pt2"><h2 id="tsH" class="h2">Šta kažu kupci</h2><p class="bs">Firme koje nam šalju crteže iz serije u seriju.</p></div>
-<div class="tg"><div class="tt">
-<figure class="tq"><img class="elg" style="height:24px" loading="lazy" decoding="async" src="img/logo-festo.png" alt="Festo"><blockquote>Prvi komad stigne s mjernim listom, pa ga ne moramo mjeriti na prijemu. To nam je skratilo pregled za dva dana.</blockquote><figcaption><b>Amer Hodžić</b><span>Voditelj nabavke, Festo</span></figcaption></figure>
-<figure class="tq"><img class="elg" style="height:37px" loading="lazy" decoding="async" src="img/logo-mannhummel.png" alt="Mann+Hummel"><blockquote>Nosače režu laserom i savijaju kod njih, pa serija dolazi iz jedne hale. Rok su držali na svih pet narudžbi.</blockquote><figcaption><b>Selma Begić</b><span>Inženjer proizvodnje, Mann+Hummel</span></figcaption></figure>
-<figure class="tq"><img class="elg" style="height:27px" loading="lazy" decoding="async" src="img/logo-bosch.png" alt="Bosch"><blockquote>Čahure su na toleranciji od ±0,02 mm i svaka paleta ima izmjerene kote. Za serije od nekoliko hiljada komada to je ono što tražimo.</blockquote><figcaption><b>Tarik Mehmedović</b><span>Kontrola kvaliteta, Bosch</span></figcaption></figure>
-<figure class="tq"><img class="elg" style="height:24px" loading="lazy" decoding="async" src="img/logo-siemens.png" alt="Siemens"><blockquote>Mesingane blokove smo dobili u dvije isporuke, tačno kako je pisalo u ponudi. Crtež smo poslali u ponedjeljak, cijenu imali do srijede.</blockquote><figcaption><b>Jovana Kovačević</b><span>Nabavka, Siemens</span></figcaption></figure>
-<figure class="tq"><img class="elg" style="height:41px" loading="lazy" decoding="async" src="img/logo-zf.png" alt="ZF"><blockquote>Klinove mjere na temperaturi mjerne sobe i to piše na mjernom listu. Od crteža do palete prošlo je devet dana.</blockquote><figcaption><b>Dino Salihović</b><span>Tehnolog, ZF</span></figcaption></figure>
-<figure class="tq"><img class="elg" style="height:24px" loading="lazy" decoding="async" src="img/logo-festo.png" alt="Festo"><blockquote>Navoji G1/4 na ventilskim blokovima prolaze granično mjerilo bez ikakvog podešavanja na našoj liniji.</blockquote><figcaption><b>Lejla Imamović</b><span>Inženjer kvaliteta, Festo</span></figcaption></figure>
-<figure class="tq"><img class="elg" style="height:27px" loading="lazy" decoding="async" src="img/logo-bosch.png" alt="Bosch"><blockquote>Kad pošaljemo izmjenu crteža, odgovor stigne isti dan, a ne za tri dana. Za nas je to veća razlika od cijene.</blockquote><figcaption><b>Nermin Delić</b><span>Nabavka, Bosch</span></figcaption></figure>
-</div></div></div></section>
 <section class="sv" aria-labelledby="sH">
   <div class="w">
     <div class="bh"><div><h2 id="sH" class="h2">Šta dobijete uz svaki posao</h2><p class="bs">Od crteža do isporuke: ponuda, mjerni list i dostava.</p></div></div>
@@ -530,7 +533,10 @@ const MAT=[{"g": "Čelik", "n": "Čelik veće čvrstoće", "o": "S355J2", "k": "
 })();
 // hero video: radi uvijek (bez zvuka), staje van ekrana, dugme za pauzu
 (()=>{const v=document.querySelector('video.hero-img'),bt=document.getElementById('vpause');if(!v)return;
-  const sd=navigator.connection&&navigator.connection.saveData;let user=sd?true:false,vis=true;
+  const cn=navigator.connection||{};const sd=cn.saveData||/^(slow-)?2g$/.test(cn.effectiveType||'');let user=sd?true:false,vis=true;
+  v.muted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');
+  const want=matchMedia('(max-width:899px)').matches?'vid/hero-m.mp4':'vid/hero.mp4';
+  if(!(v.currentSrc||'').endsWith(want)){v.src=want;v.load()}
   const ui=()=>{if(!bt)return;const p=v.paused;bt.setAttribute('aria-pressed',String(p));bt.setAttribute('aria-label',p?'Pokreni video':'Pauziraj video');bt.classList.toggle('is-p',p)};
   const go=()=>{if(user||!vis||document.hidden){v.pause();ui();return}const p=v.play();if(p&&p.catch)p.then(ui).catch(()=>{user=false;ui()});else ui()};
   if(sd){v.removeAttribute('autoplay');v.pause()}
@@ -592,18 +598,15 @@ if(window.gsap&&window.ScrollTrigger){
   // poslovi
   gsap.from('.pe .pt2>*',{y:40,opacity:0,duration:1,ease:'power3.out',stagger:.1,scrollTrigger:{trigger:'.pe .pt2',start:'top 85%',once:true}});
   const fmt=n=>n.toLocaleString('de-DE');
-  const eio=new IntersectionObserver(es=>es.forEach(x=>{ if(!x.isIntersecting) return; eio.unobserve(x.target); x.target._go&&x.target._go(); }),{threshold:.6});
   gsap.utils.toArray('.erow').forEach(r=>{
     const cnt=r.querySelector('.ecnt'),end=+cnt.dataset.n,o={v:0};
     const body=[...r.querySelectorAll('.ehead,.enum span,.ebody h3,.ebody p,.est,.ebtn')];
     gsap.set(body,{y:28,opacity:0});
     cnt.textContent='0';
     const num=r.querySelector('.enum');
-    num._go=()=>{
-      gsap.to(body,{y:0,opacity:1,duration:.9,ease:'power3.out',stagger:.09});
-      gsap.to(o,{v:end,duration:2.4,ease:'power2.out',onUpdate:()=>{cnt.textContent=fmt(Math.round(o.v))},onComplete:()=>{cnt.textContent=fmt(end)}});
-    };
-    eio.observe(num);
+    // svaki dio ulazi kad dođe u vidno polje (isto na telefonu i desktopu)
+    ScrollTrigger.batch(body,{start:'top 94%',once:true,onEnter:els=>gsap.to(els,{y:0,opacity:1,duration:.9,ease:'power3.out',stagger:.09,overwrite:true})});
+    ScrollTrigger.create({trigger:num,start:'top 92%',once:true,onEnter:()=>gsap.to(o,{v:end,duration:2.2,ease:'power2.out',onUpdate:()=>{cnt.textContent=fmt(Math.round(o.v))},onComplete:()=>{cnt.textContent=fmt(end)}})});
     const ei=r.querySelector('.eimg');
     gsap.from(ei,{clipPath:'inset(0 0 100% 0)',duration:1.3,ease:'power4.out',scrollTrigger:{trigger:r,start:'top 88%',once:true}});
     gsap.from(ei.querySelector('img'),{scale:1.25,duration:1.8,ease:'power3.out',scrollTrigger:{trigger:r,start:'top 88%',once:true}});
@@ -618,7 +621,7 @@ if(window.gsap&&window.ScrollTrigger){
     const T=()=>m.offsetTop, H=()=>m.offsetHeight;
     gsap.fromTo(m.querySelector('.mcimg img'),{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{start:()=>T()-innerHeight,end:()=>T()+H(),scrub:true}});
     const nx=mcs[i+1];
-    if(nx) mm.add('(min-width:900px)',()=>{gsap.to(m,{scale:.94,'--dim':.72,ease:'none',scrollTrigger:{start:()=>nx.offsetTop-innerHeight,end:()=>nx.offsetTop,scrub:true}})});
+    if(nx) gsap.to(m,{scale:.94,'--dim':.72,ease:'none',scrollTrigger:{start:()=>nx.offsetTop-innerHeight,end:()=>nx.offsetTop,scrub:true}});
   });
   addEventListener('load',()=>ScrollTrigger.refresh());
   gsap.from('.mch>*',{y:40,opacity:0,duration:1,stagger:.1,ease:'power3.out',scrollTrigger:{trigger:'.mch',start:'top 85%',once:true}});
