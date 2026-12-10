@@ -390,7 +390,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 @media (max-width:899px){.hero{align-items:stretch;padding-bottom:0;background:#000;max-height:none}.hero::before{content:"";position:absolute;inset:-48px;background:url(img/hero-poster-m.jpg) center/cover no-repeat;filter:blur(28px) brightness(.55) saturate(.85)}.hero-img{inset:auto;top:calc(64px + 2svh);left:0;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.hero::after{background:linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 64px,rgba(0,0,0,0) 30%,rgba(0,0,0,.72) 44%,rgba(0,0,0,.88) 100%)}.hero .w{position:relative;z-index:1;align-self:stretch;display:flex;flex-direction:column;padding-top:calc(64px + 2svh + 56.25vw + 28px);padding-bottom:calc(20px + env(safe-area-inset-bottom))}.hero .cta{margin-top:clamp(40px,9svh,88px);padding-top:0;flex-direction:column;align-items:stretch;gap:4px}.hero .cta .btn{width:100%;min-height:56px;justify-content:center;font-size:17px}.hero .cta .lnk{justify-content:center;min-height:48px}}@media (max-width:899px) and (max-height:700px){.hero .cta{margin-top:28px}.hero .h1{font-size:32px;line-height:36px}.hero p{margin-top:12px;font-size:16px;line-height:24px}}
 @media (max-width:899px){.pa .mqt li,.tq,.erow{background:#181818}}
 @media (max-width:899px){p,li,dd,dt,.lnk,.btn,.ebtn,.isd{letter-spacing:.012em}.h1,.h2,h2,h3,.isc{letter-spacing:0}.cc h2{letter-spacing:-.02em}.hero p{line-height:28px}}
-@media (max-width:899px){.mc{flex-direction:column;align-items:stretch;justify-content:flex-start}.mcimg{position:relative;inset:auto;flex:none;height:54%}.mc::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 40%,#000 54%)}.mci{padding:20px 20px 0}.mct h3{font-size:36px;line-height:40px}.mct p{margin-top:12px}}@media (max-width:899px) and (max-height:720px){.mcimg{height:44%}.mc::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 32%,#000 44%)}.mct p{font-size:16px;line-height:24px}}
+@media (max-width:899px){.mc{flex-direction:column;align-items:stretch;justify-content:flex-start}.mcimg{position:relative;inset:auto;flex:none;height:40%}.mc::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 16%,rgba(0,0,0,0) 28%,#000 40%)}.mci{padding:20px 20px 0}.mct h3{font-size:36px;line-height:40px}.mct p{margin-top:12px}}@media (max-width:899px) and (max-height:720px){.mcimg{height:34%}.mc::after{background:linear-gradient(180deg,rgba(0,0,0,.45) 0,rgba(0,0,0,0) 14%,rgba(0,0,0,0) 24%,#000 34%)}.mct p{font-size:16px;line-height:24px}}
 </style>
 </head>
 <body>
@@ -550,7 +550,6 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
   <div class="big" aria-hidden="true"><span>K</span><span>O</span><span>T</span><span>A</span></div>
 </footer>
 
-<a class="fab off" href="#" aria-label="Pišite nam na Viber ili WhatsApp"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5z"/><path d="M9 8.5c0 3.5 2.5 6.5 6 6.5l1-1.6-2-1-1 .8c-1-.5-1.9-1.4-2.4-2.4l.8-1-1-2z" fill="currentColor" stroke="none"/></svg></a>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
@@ -582,20 +581,22 @@ const MAT=[{"g": "Čelik", "n": "Čelik veće čvrstoće", "o": "S355J2", "k": "
     Promise.all([ready,new Promise(r=>setTimeout(r,260))]).then(()=>{if(tok!==set.t)return;img.src=m.i;img.alt=m.a;gsap.fromTo(img,{opacity:0,scale:1.06},{opacity:1,scale:1,duration:.8,ease:'power3.out'})});};
   MAT.forEach((m,k)=>{const b=document.createElement('button');b.type='button';b.innerHTML='<span class="tn">'+m.t+'</span><span class="to">'+m.k+'</span>';b.addEventListener('click',()=>set(k,true));bar.append(b)});
   set(0,false);
-  const pre=()=>MAT.forEach(m=>{const i=new Image();i.decoding='async';i.src=m.i;});
-  if('requestIdleCallback' in window) requestIdleCallback(pre,{timeout:2500}); else setTimeout(pre,1500);
+  // slike se skidaju i dekodiraju unaprijed, čim je sekcija blizu (ne čekamo mirovanje, video na heroju zauzima vezu)
+  const keep=window.__matImgs=[];let pre0=false;
+  const pre=()=>{if(pre0)return;pre0=true;MAT.forEach(m=>{const i=new Image();i.decoding='async';i.src=m.i;keep.push(i);if(i.decode)i.decode().catch(()=>{})})};
+  if('IntersectionObserver' in window){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){pre();o.disconnect()}},{rootMargin:'2500px 0px'}).observe(document.getElementById('materijali'))}else setTimeout(pre,1500);
 })();
 // materijali na telefonu: listanje
 (function(){
   const img=$('#mmi'),seg=$('#mms'),box=$('#mmh');if(!img)return;let k=0,tok=0;
   const segb=MAT.map((m,j)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',m.t);b.addEventListener('click',()=>go(j,true));seg.append(b);return b});
   const fill=()=>{const m=MAT[k];$('#mml').textContent=m.g+' · '+m.o;$('#mmt').textContent=m.n;$('#mmd').textContent=m.p;$('#mmz').textContent=m.z;$('#mmo').textContent=m.s;$('#mmr').textContent=m.ob;$('#mmq').textContent=String(k+1).padStart(2,'0')+' / '+MAT.length;img.alt=m.a};
-  const go=(j,anim)=>{k=(j+MAT.length)%MAT.length;const m=MAT[k];segb.forEach((b,x)=>b.setAttribute('aria-current',String(x===k)));
+  const go=(j,anim)=>{k=(j+MAT.length)%MAT.length;const m=MAT[k];[k+1,k-1].forEach(n=>{const q=MAT[(n+MAT.length)%MAT.length];const i=new Image();i.src=q.i;(window.__matImgs=window.__matImgs||[]).push(i)});segb.forEach((b,x)=>b.setAttribute('aria-current',String(x===k)));
     const nx=new Image();nx.src=m.i;const ready=(nx.decode?nx.decode():Promise.resolve()).catch(()=>{});
     if(!(anim&&window.gsap)){fill();ready.then(()=>{img.src=m.i});return}
     const t=++tok;gsap.killTweensOf([img,'.mmc','.mmb>*']);
-    gsap.to([img,'.mmc','.mmb>*'],{opacity:0,duration:.2,ease:'power2.in'});
-    Promise.all([ready,new Promise(r=>setTimeout(r,210))]).then(()=>{if(t!==tok)return;fill();img.src=m.i;gsap.to([img,'.mmc','.mmb>*'],{opacity:1,duration:.5,ease:'power2.out',stagger:.03,clearProps:'opacity'})})};
+    gsap.to([img,'.mmc','.mmb>*'],{opacity:0,duration:.14,ease:'power2.in'});
+    Promise.all([ready,new Promise(r=>setTimeout(r,150))]).then(()=>{if(t!==tok)return;fill();img.src=m.i;gsap.to([img,'.mmc','.mmb>*'],{opacity:1,duration:.5,ease:'power2.out',stagger:.03,clearProps:'opacity'})})};
   $('#mmp').addEventListener('click',()=>go(k-1,true));$('#mmx').addEventListener('click',()=>go(k+1,true));
   let x0=0,y0=0;box.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
   box.addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)go(k+(dx<0?1:-1),true)},{passive:true});
